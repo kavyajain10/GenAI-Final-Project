@@ -1,0 +1,72 @@
+LLM: gemini / gemini-3.5-flash-lite
+1/50 2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding A
+2/50 ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT
+3/50 ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE A
+4/50 ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT
+5/50 ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGRE
+6/50 ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT
+7/50 ADMA BioManufacturing, LLC -  Amendment #3 to Manufacturing Agreement 
+8/50 ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT
+9/50 ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)
+10/50 AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT
+11/50 AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement
+12/50 ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT
+13/50 AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT
+14/50 AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT
+15/50 AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTIN
+16/50 ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT
+17/50 ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEME
+18/50 ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT
+19/50 ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT
+20/50 ATHENSBANCSHARESCORP_11_02_2009-EX-1.2-AGENCY AGREEMENT , 2009
+21/50 ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT
+22/50 AULAMERICANUNITTRUST_04_24_2020-EX-99.8.77-SERVICING AGREEMENT
+23/50 AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT
+24/50 AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement
+25/50 AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Developme
+26/50 AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_
+27/50 AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_
+28/50 Antares Pharma, Inc. - Manufacturing Agreement
+29/50 ArcaUsTreasuryFund_20200207_N-2_EX-99.K5_11971930_EX-99.K5_Development
+30/50 ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trade
+31/50 ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectua
+32/50 ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Ag
+33/50 AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance
+34/50 AudibleInc_20001113_10-Q_EX-10.32_2599586_EX-10.32_Co-Branding Agreeme
+35/50 AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2
+36/50 BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERT
+37/50 BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT
+38/50 BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT
+39/50 BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT
+40/50 BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1)
+41/50 BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendmen
+42/50 BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT
+43/50 BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT
+44/50 BLACKBOXSTOCKSINC_08_05_2014-EX-10.1-DISTRIBUTOR AGREEMENT
+45/50 BLACKROCKMUNIHOLDINGSINVESTMENTQUALITYFUND_04_07_2020-EX-99.01-JOINT F
+46/50 BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVIC
+47/50 BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement
+48/50 BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT
+49/50 BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREE
+50/50 BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT
+                                    precision  recall  absent_acc  made_up_rate  n_present  n_absent
+clause                                                                                              
+Post-Termination Services                0.45    0.56        0.75          0.04         18        32
+Liquidated Damages                       1.00    0.57        1.00          0.00          7        43
+Non-Compete                              0.53    0.57        0.89          0.00         14        36
+Exclusivity                              0.57    0.60        0.83          0.00         20        30
+Minimum Commitment                       0.76    0.62        0.97          0.00         21        29
+Uncapped Liability                       0.60    0.75        0.89          0.00         12        38
+Ip Ownership Assignment                  0.50    0.79        0.78          0.00         14        36
+Cap On Liability                         0.77    0.86        0.82          0.00         28        22
+Termination For Convenience              0.77    0.89        0.84          0.00         19        31
+Renewal Term                             0.76    0.93        0.92          0.00         14        36
+Insurance                                0.90    0.95        0.94          0.00         19        31
+Governing Law                            1.00    0.98        1.00          0.00         45         5
+Anti-Assignment                          0.95    1.00        0.87          0.00         35        15
+Change Of Control                        0.75    1.00        0.93          0.00          9        41
+Notice Period To Terminate Renewal       0.92    1.00        0.97          0.00         11        39
+
+Overall: {'precision': 0.77, 'recall': 0.83, 'absent_acc': 0.89, 'made_up_rate': 0.0}
+
+50 contracts in 219s | LLM calls 49 (+1 from cache) | 439,348 in / 41,955 out tokens | 0 clause types missing from answers
