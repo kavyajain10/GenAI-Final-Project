@@ -47,6 +47,8 @@ QUERIES = {
         "Company appoints Distributor as its sole and exclusive distributor of the Products in the Territory.",
         "During the Term, Company shall not sell the Products to any other distributor or enter into a similar agreement with any third party.",
         "Customer shall purchase all of its requirements for the products exclusively from Supplier.",
+        # ~35% of CUAD Exclusivity answers are exclusive licence grants (common in pharma deals).
+        "Licensor hereby grants to Licensee an exclusive (even as to Licensor), royalty-bearing license, with the right to sublicense, under the Licensed Patents and Know-How to develop, manufacture and commercialize the Product in the Territory.",
     ],
     "Renewal Term": [
         "This agreement shall automatically renew for successive renewal terms unless either party gives notice of non-renewal.",
@@ -61,6 +63,11 @@ QUERIES = {
         "Licensee shall pay a minimum annual royalty or minimum guaranteed payment regardless of actual sales.",
         "Reseller must purchase no less than $25,000 worth of Products per quarter, and an annual minimum payment of $250,000 in Year 3.",
         "Distributor agrees to satisfy the annual and quarterly sales targets set forth in the Appendix; if Distributor fails to meet the minimum, Company may terminate.",
+        # Only ~60% of CUAD answers say "minimum"; these cover the other common wordings.
+        "If Distributor's annual net sales do not meet the revenue forecast or performance target for the year, Company may terminate this Agreement or convert the appointment to non-exclusive.",
+        "Licensee shall spend at least $500,000 per year on marketing and promotion of the Products, and shall use at least the following minimum level of resources.",
+        "Each Station shall broadcast an average of at least ten promotional announcements per day and shall provide not less than 2.0 mbps of capacity.",
+        "At least fifty percent of all transactions processed shall be settled through the Bank, and Customer shall order not less than a specified percentage of its requirements.",
     ],
     "Ip Ownership Assignment": [
         "Intellectual property, work product and inventions created shall be owned by and assigned to the other party.",
@@ -105,8 +112,13 @@ QUERIES = {
 
 KEYWORDS = {
     "Non-Compete": r"\bcompet(e|es|ing|ition|itive|itor|itors)\b",
-    "Exclusivity": r"\bexclusiv(e|ely|ity)\b|\bsole\b",
-    "Minimum Commitment": r"\bminimum\b|not less than|no less than|at least .{0,40}(units|orders?|purchase|\$)|shall (purchase|order|buy)|\btargets?\b|\bquota",
+    # Skip "non-exclusive", "exclusive remedy/jurisdiction", "exclusive of taxes" and
+    # "sole discretion/cost/expense": they appear in most contracts and drown out real hits.
+    # Dev (410): r@5 0.77 -> 0.88 together with the exclusive-licence query (held-out half 0.76 -> 0.86).
+    "Exclusivity": r"(?<!non-)(?<!non)(?<!non­)(?<!non )\bexclusiv(e|ely|ity)\b(?!\s+(remedy|remedies|jurisdiction|of\b|venue|forum))"
+                   r"|\bsole (and exclusive|distributor|supplier|source|agent|licensee|provider|reseller|right|purchaser|customer)",
+    # "minimum" but not "a minimum of 30 days prior written notice".
+    "Minimum Commitment": r"\bminimum\b(?![^.]{0,40}\bnotice)|not less than|no less than|at least .{0,40}(units|orders?|purchase|\$)|shall (purchase|order|buy)|\btargets?\b|\bquota",
     # Ownership/assignment wording only. Generic words like "intellectual property" or
     # "invention" also hit licence grants, confidentiality and indemnity chunks.
     # Full dev (410): r@5 0.83 -> 0.86, r@10 0.88 -> 0.90 vs the broader pattern.
@@ -122,14 +134,19 @@ KEYWORDS = {
     "Uncapped Liability": r"shall not apply|does not apply|except (for|with respect to)",
 }
 BOOST = 0.15
+# Per-type overrides. Minimum Commitment answers are worded in many ways, so its
+# (fairly specific) keyword needs more weight. Tuned on half of dev (0.25-0.35 all
+# gave the same result), checked on the other half: r@5 0.81 -> 0.87.
+BOOST_BY_TYPE = {
+    "Minimum Commitment": 0.30,
+}
 
 DEFAULT_K = 5
-# Types that still miss at k=5 get more chunks.
-# Full dev run (410 contracts, Dec 1): r@10 = Exclusivity .90, Non-Compete .97,
-# IP Ownership .83, Minimum Commitment .82, Post-Termination .89.
+# Types that get more chunks. Every type now has r@5 >= 0.85 on all 410 dev contracts
+# (Dec 1); the 10s below were set when some were still below and lift recall further.
+# Exclusivity went back to 5 once its r@5 reached 0.88 (fewer distractors in the prompt).
 TOP_K = {
     "Non-Compete": 10,
-    "Exclusivity": 10,
     "Ip Ownership Assignment": 10,
     "Minimum Commitment": 10,
     "Post-Termination Services": 10,
@@ -152,7 +169,7 @@ class Retriever:
             scores = (chunk_emb @ q.T).max(axis=1)       # best query per chunk
             if self.use_keywords and clause in self.patterns:
                 hit = np.array([bool(self.patterns[clause].search(c["text"])) for c in chunks])
-                scores = scores + BOOST * hit
+                scores = scores + BOOST_BY_TYPE.get(clause, BOOST) * hit
             out[clause] = np.argsort(-scores)
         return out
 
