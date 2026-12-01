@@ -1,0 +1,21 @@
+Training on 360 dev contracts, scoring on the first 50
+                                    precision  recall  absent_acc  made_up_rate  n_present  n_absent
+clause                                                                                              
+Post-Termination Services                0.15    0.17        0.75           0.0         18        32
+Non-Compete                              0.43    0.21        0.94           0.0         14        36
+Minimum Commitment                       0.50    0.33        0.93           0.0         21        29
+Exclusivity                              0.40    0.40        0.80           0.0         20        30
+Change Of Control                        0.31    0.44        0.80           0.0          9        41
+Liquidated Damages                       0.80    0.57        0.98           0.0          7        43
+Termination For Convenience              0.55    0.58        0.77           0.0         19        31
+Insurance                                0.63    0.63        0.94           0.0         19        31
+Ip Ownership Assignment                  0.60    0.64        0.89           0.0         14        36
+Renewal Term                             0.56    0.71        0.81           0.0         14        36
+Notice Period To Terminate Renewal       0.62    0.73        0.87           0.0         11        39
+Cap On Liability                         0.92    0.82        0.95           0.0         28        22
+Uncapped Liability                       0.62    0.83        0.89           0.0         12        38
+Anti-Assignment                          0.86    0.91        0.73           0.0         35        15
+Governing Law                            0.98    0.96        1.00           0.0         45         5
+
+Overall: {'precision': 0.65, 'recall': 0.65, 'absent_acc': 0.87, 'made_up_rate': 0.0}
+Thresholds: {'Termination For Convenience': 0.63, 'Post-Termination Services': 0.6, 'Exclusivity': 0.55, 'Renewal Term': 0.53, 'Insurance': 0.24, 'Minimum Commitment': 0.45, 'Ip Ownership Assignment': 0.59, 'Change Of Control': 0.64, 'Non-Compete': 0.38, 'Uncapped Liability': 0.45, 'Notice Period To Terminate Renewal': 0.68, 'Governing Law': 0.32, 'Cap On Liability': 0.59, 'Anti-Assignment': 0.39, 'Liquidated Damages': 0.21}
