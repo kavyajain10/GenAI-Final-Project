@@ -30,24 +30,73 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import llm
 from quote_check import find_quote
 
-# Plain-English definitions (adapted from CUAD's category descriptions).
-DEFINITIONS = {
-    "Termination For Convenience": "A party can terminate the contract without cause (solely by giving notice and/or waiting a period).",
-    "Post-Termination Services": "A party has obligations after termination or expiration, e.g. transition services, wind-down, final payments, return of materials, sell-off rights.",
-    "Exclusivity": "An exclusive dealing commitment: a party must deal only with the other party, or the other party is the exclusive provider, distributor or customer in some area, product or channel.",
-    "Renewal Term": "The contract renews (automatically or by option) for a further term after the initial term.",
-    "Insurance": "A party must maintain insurance for the benefit of the other party.",
-    "Minimum Commitment": "A minimum order size, minimum purchase amount or minimum payment that must be met in a period.",
-    "Ip Ownership Assignment": "Intellectual property created by one party becomes the property of the other party (assignment, work made for hire, or ownership vests in the counterparty).",
-    "Change Of Control": "A party can terminate, or consent/notice is required, if the counterparty undergoes a change of control (merger, sale of stock or assets).",
-    "Non-Compete": "A party is restricted from competing with the counterparty, or from operating in a certain geography, business or technology area.",
-    "Uncapped Liability": "A party's liability is uncapped for certain breaches, e.g. the limitation of liability does not apply to confidentiality, indemnity, gross negligence or wilful misconduct.",
-    "Notice Period To Terminate Renewal": "The notice period required to stop the contract from renewing (e.g. 90 days before the end of the term).",
-    "Governing Law": "Which state's or country's law governs the contract.",
-    "Cap On Liability": "A cap on liability, a limit on the time to bring a claim, or an exclusion of certain damages (e.g. consequential damages).",
-    "Anti-Assignment": "Consent or notice is required for a party to assign the contract to a third party.",
-    "Liquidated Damages": "A party must pay liquidated damages, a termination fee or a set penalty for breach or early termination.",
+# Labeling guide per clause type: (CUAD's question, what counts, what does not).
+# Definitions follow CUAD's category descriptions; the include/exclude notes come
+# from reading the dev-set gold answers (e.g. CUAD almost never labels generic
+# "Sections X, Y survive termination" lists as Post-Termination Services).
+GUIDE = {
+    "Termination For Convenience": (
+        "Can a party terminate the contract without cause, solely by giving notice and/or waiting a period?",
+        "termination 'for any reason', 'without cause', 'for convenience', or 'at any time upon N days notice'.",
+        "termination for breach, insolvency, change of control or non-payment; non-renewal at the end of a term."),
+    "Post-Termination Services": (
+        "Is a party subject to obligations after termination or expiration, such as transition, payment, transfer of IP, wind-down, last-buy or similar commitments?",
+        "concrete things a party must or may do after the contract ends: transition assistance, sell-off of inventory, final payments or commissions on later orders, purchase options exercised after termination, keeping records for N years after, completing open orders, assigning agreements back.",
+        "a generic list of sections that 'survive termination'; confidentiality simply continuing; the right to terminate itself; obligations that only apply during the term."),
+    "Exclusivity": (
+        "Is there an exclusive dealing commitment with the counterparty?",
+        "appointing an exclusive distributor/supplier/licensee; buying all requirements from one party; a ban on selling or licensing the same goods/services to third parties or working with others in the field.",
+        "a non-exclusive grant; general non-competes not tied to dealing exclusively (those are Non-Compete)."),
+    "Renewal Term": (
+        "What is the renewal term after the initial term expires, including automatic extensions and extensions at one party's option?",
+        "'shall automatically renew for successive one-year terms', 'continue from year to year', 'Distributor has the option to renew for 3 years', extension periods.",
+        "the initial term alone with no renewal or extension; renewal only by signing a new agreement."),
+    "Insurance": (
+        "Must one party maintain insurance for the benefit of the counterparty?",
+        "required coverage types or limits, naming the other party as additional insured, certificates of insurance.",
+        "a party's own optional insurance; insurance mentioned only inside an indemnity clause without a requirement to carry it."),
+    "Minimum Commitment": (
+        "Is there a minimum order size, minimum amount or minimum units per period that one party must buy, pay or achieve?",
+        "minimum purchase or order quantities, annual minimum payments or royalties, minimum fees or charges, sales targets or quotas the party must meet (often with termination if missed).",
+        "forecasts that are not binding; maximum quantities; prices alone."),
+    "Ip Ownership Assignment": (
+        "Does intellectual property created by one party become the property of the counterparty, under the contract or upon certain events?",
+        "'hereby assigns all right, title and interest', work made for hire, inventions/improvements/work product 'shall be owned by' or 'vest in' the other party, agreement to assign.",
+        "a licence (use rights) without ownership transfer; each party simply keeping its own pre-existing IP; assignment of the contract itself (that is Anti-Assignment)."),
+    "Change Of Control": (
+        "Can a party terminate, or is consent or notice required, if the counterparty undergoes a change of control (merger, stock sale, sale of all or substantially all assets)?",
+        "termination rights or consent/notice duties triggered by merger, acquisition, change of ownership or control.",
+        "ordinary assignment consent with no mention of merger/control (that is Anti-Assignment)."),
+    "Non-Compete": (
+        "Is a party restricted from competing with the counterparty, or from operating in a certain geography, business or technology sector?",
+        "'shall not compete', 'shall not engage in any competing business', not selling or promoting competing products, not endorsing competitors, territorial or field restrictions on a party's business.",
+        "exclusive appointments (Exclusivity); non-solicitation of employees or customers; confidentiality."),
+    "Uncapped Liability": (
+        "Is a party's liability uncapped for a breach, including uncapped liability for a particular type of breach such as IP infringement or breach of confidentiality?",
+        "carve-outs from a limitation of liability: 'the foregoing limitation shall not apply to indemnification, confidentiality, gross negligence or wilful misconduct'.",
+        "a contract that simply has no liability cap; the cap itself (that is Cap On Liability). The same sentence can count for both types."),
+    "Notice Period To Terminate Renewal": (
+        "What notice period is required to stop the contract from renewing?",
+        "'unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term'.",
+        "notice periods for termination for convenience or breach."),
+    "Governing Law": (
+        "Which state's or country's law governs the interpretation of the contract?",
+        "'governed by and construed in accordance with the laws of ...'.",
+        "venue/jurisdiction or arbitration-location clauses that do not name the governing law."),
+    "Cap On Liability": (
+        "Does the contract cap liability for breach, including a maximum amount of recovery, a time limit to bring claims, or an exclusion of damage types?",
+        "'in no event shall liability exceed the fees paid'; 'neither party shall be liable for indirect, incidental, special or consequential damages or lost profits' (THIS COUNTS); deadlines to bring claims.",
+        "indemnity obligations themselves; warranty disclaimers that do not limit damages."),
+    "Anti-Assignment": (
+        "Is consent or notice required if a party assigns the contract to a third party?",
+        "'may not assign or transfer this Agreement without the prior written consent of the other party', notice-of-assignment duties.",
+        "assignment of IP ownership (Ip Ownership Assignment)."),
+    "Liquidated Damages": (
+        "Does the contract award liquidated damages for breach, or a fee upon termination?",
+        "'liquidated damages', termination fees, fixed penalties or service credits for missing deadlines or service levels.",
+        "ordinary payment obligations or refunds; general damages."),
 }
+DEFINITIONS = {k: v[0] for k, v in GUIDE.items()}
 CLAUSE_TYPES = list(DEFINITIONS)
 
 
@@ -61,18 +110,20 @@ class ContractAnswer(BaseModel):
     clauses: list[ClauseAnswer]
 
 
-PROMPT = """You are reviewing excerpts from a commercial contract. For EACH clause type below, decide whether the excerpts contain that clause.
+PROMPT = """You are a careful contract analyst labeling clauses the way the CUAD dataset does. For EACH clause type below, decide whether the excerpts contain that clause.
 
 Clause types:
 {definitions}
 
-Excerpts (the most relevant parts of the contract):
+Excerpts (the most relevant parts of one contract, in contract order):
 {excerpts}
 
-Return one entry per clause type, all {n} of them, using the clause type names exactly as written above.
-- If the clause is there: found=true, and quote = the sentence or sentences that make up the clause, copied EXACTLY from the excerpt (same words, same order, no paraphrasing, no added words, do not include the [Excerpt N] label). Quote one passage, not the whole excerpt.
-- If it is not there: found=false and quote="".
-Only report a clause that is actually in the excerpts. Do not guess."""
+Rules:
+1. Return one entry for each of the {n} clause types, using the names exactly as written above.
+2. found=true only if an excerpt clearly contains the clause as defined, using the Counts / Does not count notes. If unsure, found=false.
+3. One passage can count for more than one clause type (e.g. a liability clause can be both Cap On Liability and Uncapped Liability). Quote it for each.
+4. The quote must be copied character for character from ONE excerpt: same words, same order, same capitalization, no paraphrase, no "...", no words added or dropped, no [Excerpt N] label. Quote the 1 to 3 sentences that make up the clause, not the whole excerpt, and do not join text from different excerpts.
+5. If the clause is not there: found=false and quote=""."""
 
 
 def build_prompt(top_chunks):
@@ -85,7 +136,9 @@ def build_prompt(top_chunks):
                 chunks.append(c)
     chunks.sort(key=lambda c: c["start"])                     # contract order
     excerpts = "\n\n".join(f"[Excerpt {i + 1}]\n{c['text']}" for i, c in enumerate(chunks))
-    definitions = "\n".join(f"- {k}: {v}" for k, v in DEFINITIONS.items())
+    definitions = "\n".join(
+        f"- {k}: {q}\n    Counts: {inc}\n    Does not count: {exc}"
+        for k, (q, inc, exc) in GUIDE.items())
     return PROMPT.format(definitions=definitions, excerpts=excerpts, n=len(CLAUSE_TYPES))
 
 

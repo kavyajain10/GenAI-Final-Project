@@ -39,6 +39,8 @@ QUERIES = {
     "Post-Termination Services": [
         "Obligations that continue after termination or expiration, such as transition services, final payments, return of materials.",
         "Upon termination or expiration of this Agreement, the parties shall continue to perform, sell off remaining inventory, and the following sections shall survive.",
+        "For a period of six months following the effective date of termination, Licensee shall have the right to sell off its existing inventory and fulfill outstanding orders.",
+        "Upon termination of this Agreement, the provisions of Sections 5, 6 and 9 shall remain in force, and books and records shall be maintained for two years following expiration or termination.",
     ],
     "Exclusivity": [
         "Exclusive dealing: a party must buy or sell only through the other party, or is the exclusive distributor or supplier.",
@@ -57,11 +59,15 @@ QUERIES = {
         "Minimum purchase or order quantity, minimum amount or units that must be bought each year or period.",
         "Distributor shall purchase the Annual Minimum Volume of Products in each contract year; failure to meet the minimum purchase requirement allows termination.",
         "Licensee shall pay a minimum annual royalty or minimum guaranteed payment regardless of actual sales.",
+        "Reseller must purchase no less than $25,000 worth of Products per quarter, and an annual minimum payment of $250,000 in Year 3.",
+        "Distributor agrees to satisfy the annual and quarterly sales targets set forth in the Appendix; if Distributor fails to meet the minimum, Company may terminate.",
     ],
     "Ip Ownership Assignment": [
         "Intellectual property, work product and inventions created shall be owned by and assigned to the other party.",
         "Contractor hereby irrevocably assigns to Company all right, title and interest in and to all work product, including all copyrights, patents and inventions.",
         "All deliverables shall be considered works made for hire and shall be the sole and exclusive property of Company.",
+        "Any invention, discovery, improvement or other intellectual property made, conceived or reduced to practice by Supplier in connection with this Agreement shall be owned by Customer.",
+        "Assignor hereby assigns, transfers and conveys to Assignee all of Assignor's right, title and interest in, to and under the intellectual property, and shall execute any documents necessary to effect the assignment.",
     ],
     "Change Of Control": [
         "If a party undergoes a change of control, merger, or sale of its assets, the other party may terminate or must consent.",
@@ -100,8 +106,9 @@ QUERIES = {
 KEYWORDS = {
     "Non-Compete": r"\bcompet(e|es|ing|ition|itive|itor|itors)\b",
     "Exclusivity": r"\bexclusiv(e|ely|ity)\b|\bsole\b",
-    "Minimum Commitment": r"\bminimum\b",
-    "Ip Ownership Assignment": r"intellectual property|work product|invention|work(s)? made for hire|hereby assigns",
+    "Minimum Commitment": r"\bminimum\b|not less than|no less than|at least .{0,40}(units|orders?|purchase|\$)|shall (purchase|order|buy)|\btargets?\b|\bquota",
+    "Ip Ownership Assignment": r"right,? title,? and interest|hereby (irrevocably )?(assign|transfer)|intellectual property|work product|invention|made for hire|\bownership\b|\bowned by\b|\bproperty of\b|\bvest",
+    "Post-Termination Services": r"termination or expiration|expiration or termination|upon (any )?(termination|expiration)|(after|following) (the )?(termination|expiration)|surviv|sell[- ]off|wind[- ]down|transition|\breturn",
     "Notice Period To Terminate Renewal": r"non-?renewal|prior to the (end|expiration)",
     "Governing Law": r"governed by|laws of the|governing law",
     "Cap On Liability": r"aggregate liability|in no event|shall not exceed|consequential",
@@ -114,10 +121,15 @@ KEYWORDS = {
 BOOST = 0.15
 
 DEFAULT_K = 5
-# Types that still miss at k=5 get more chunks; edit after you see the scores.
+# Types that still miss at k=5 get more chunks.
+# Full dev run (410 contracts, Dec 1): r@10 = Exclusivity .90, Non-Compete .97,
+# IP Ownership .83, Minimum Commitment .82, Post-Termination .89.
 TOP_K = {
     "Non-Compete": 10,
     "Exclusivity": 10,
+    "Ip Ownership Assignment": 10,
+    "Minimum Commitment": 10,
+    "Post-Termination Services": 10,
 }
 
 
