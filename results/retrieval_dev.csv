@@ -1,7 +1,7 @@
 clause,r@1,r@3,r@5,r@10,r@used_k,used_k,n
 Exclusivity,0.35,0.64,0.77,0.9,0.9,10,145
 Minimum Commitment,0.47,0.71,0.78,0.87,0.87,10,129
-Ip Ownership Assignment,0.46,0.76,0.83,0.88,0.88,10,103
+Ip Ownership Assignment,0.58,0.81,0.86,0.9,0.9,10,103
 Change Of Control,0.58,0.8,0.88,0.92,0.88,5,102
 Liquidated Damages,0.64,0.78,0.88,0.96,0.88,5,50
 Post-Termination Services,0.46,0.79,0.89,0.96,0.96,10,149

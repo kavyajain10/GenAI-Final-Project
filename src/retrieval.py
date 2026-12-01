@@ -107,7 +107,10 @@ KEYWORDS = {
     "Non-Compete": r"\bcompet(e|es|ing|ition|itive|itor|itors)\b",
     "Exclusivity": r"\bexclusiv(e|ely|ity)\b|\bsole\b",
     "Minimum Commitment": r"\bminimum\b|not less than|no less than|at least .{0,40}(units|orders?|purchase|\$)|shall (purchase|order|buy)|\btargets?\b|\bquota",
-    "Ip Ownership Assignment": r"right,? title,? and interest|hereby (irrevocably )?(assign|transfer)|intellectual property|work product|invention|made for hire|\bownership\b|\bowned by\b|\bproperty of\b|\bvest",
+    # Ownership/assignment wording only. Generic words like "intellectual property" or
+    # "invention" also hit licence grants, confidentiality and indemnity chunks.
+    # Full dev (410): r@5 0.83 -> 0.86, r@10 0.88 -> 0.90 vs the broader pattern.
+    "Ip Ownership Assignment": r"hereby assigns?|agrees? to assign|right,? title and interest|works? (made )?for hire|sole (and exclusive )?property|shall (own|remain the (sole |exclusive )?property)",
     "Post-Termination Services": r"termination or expiration|expiration or termination|upon (any )?(termination|expiration)|(after|following) (the )?(termination|expiration)|surviv|sell[- ]off|wind[- ]down|transition|\breturn",
     "Notice Period To Terminate Renewal": r"non-?renewal|prior to the (end|expiration)",
     "Governing Law": r"governed by|laws of the|governing law",
