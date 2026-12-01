@@ -37,16 +37,16 @@ from quote_check import find_quote
 GUIDE = {
     "Termination For Convenience": (
         "Can a party terminate the contract without cause, solely by giving notice and/or waiting a period?",
-        "termination 'for any reason', 'without cause', 'for convenience', or 'at any time upon N days notice'.",
-        "termination for breach, insolvency, change of control or non-payment; non-renewal at the end of a term."),
+        "termination 'for any reason', 'without cause', 'for convenience', or 'at any time upon N days notice', where no event or condition has to happen first.",
+        "termination that depends on a specific event or condition, even if 'in its sole discretion': breach, insolvency, change of control, non-payment, failure to agree on a statement of work or price, a regulatory action, a third party's decision, a missed milestone or target; non-renewal at the end of a term."),
     "Post-Termination Services": (
         "Is a party subject to obligations after termination or expiration, such as transition, payment, transfer of IP, wind-down, last-buy or similar commitments?",
-        "concrete things a party must or may do after the contract ends: transition assistance, sell-off of inventory, final payments or commissions on later orders, purchase options exercised after termination, keeping records for N years after, completing open orders, assigning agreements back.",
-        "a generic list of sections that 'survive termination'; confidentiality simply continuing; the right to terminate itself; obligations that only apply during the term."),
+        "a continuing business relationship or commercial right after the contract ends: transition or changeover assistance, sell-off of remaining inventory, payments or commissions still owed on orders after termination, licences that continue after expiration, purchase options exercised after termination, keeping and allowing audit of records for N years after, completing open orders, assigning third-party agreements or regulatory filings back.",
+        "simple clean-up duties: returning or destroying documents, materials, work product or confidential information; ceasing to use the other party's name, marks or likeness; paying debts or distributing assets when a joint venture dissolves; a generic list of sections that 'survive termination'; confidentiality continuing; the right to terminate itself. When in doubt, found=false."),
     "Exclusivity": (
         "Is there an exclusive dealing commitment with the counterparty?",
-        "appointing an exclusive distributor/supplier/licensee; buying all requirements from one party; a ban on selling or licensing the same goods/services to third parties or working with others in the field.",
-        "a non-exclusive grant; general non-competes not tied to dealing exclusively (those are Non-Compete)."),
+        "appointing an exclusive (or 'sole and exclusive') distributor, agent, supplier or licensee; granting an EXCLUSIVE licence; buying all requirements from one party; a party promising not to sell or license the same goods/services/rights to any third party.",
+        "statements that the relationship is NON-exclusive or that a party MAY deal with others (that is the opposite of exclusivity); 'sole responsibility' for a task; a party agreeing not to develop or sell competing products itself (that is Non-Compete)."),
     "Renewal Term": (
         "What is the renewal term after the initial term expires, including automatic extensions and extensions at one party's option?",
         "'shall automatically renew for successive one-year terms', 'continue from year to year', 'Distributor has the option to renew for 3 years', extension periods.",
@@ -61,16 +61,16 @@ GUIDE = {
         "forecasts that are not binding; maximum quantities; prices alone."),
     "Ip Ownership Assignment": (
         "Does intellectual property created by one party become the property of the counterparty, under the contract or upon certain events?",
-        "'hereby assigns all right, title and interest', work made for hire, inventions/improvements/work product 'shall be owned by' or 'vest in' the other party, agreement to assign.",
-        "a licence (use rights) without ownership transfer; each party simply keeping its own pre-existing IP; assignment of the contract itself (that is Anti-Assignment)."),
+        "something one party creates or holds (inventions, improvements, work product, web pages, data, copyrights, regulatory filings) becomes owned by, or must be assigned to, the OTHER party: 'hereby assigns all right, title and interest', work made for hire, 'shall be owned exclusively by Company', 'will assign the IND to'.",
+        "a licence (use rights) without ownership transfer; a party keeping or confirming ownership of its OWN IP, names or trademarks, including goodwill in a party's marks 'inuring to' or 'vesting in' that same party; employee invention-assignment policies inside one party; assignment of the contract itself (Anti-Assignment)."),
     "Change Of Control": (
         "Can a party terminate, or is consent or notice required, if the counterparty undergoes a change of control (merger, stock sale, sale of all or substantially all assets)?",
         "termination rights or consent/notice duties triggered by merger, acquisition, change of ownership or control.",
         "ordinary assignment consent with no mention of merger/control (that is Anti-Assignment)."),
     "Non-Compete": (
         "Is a party restricted from competing with the counterparty, or from operating in a certain geography, business or technology sector?",
-        "'shall not compete', 'shall not engage in any competing business', not selling or promoting competing products, not endorsing competitors, territorial or field restrictions on a party's business.",
-        "exclusive appointments (Exclusivity); non-solicitation of employees or customers; confidentiality."),
+        "any restriction on a party's own competitive activity, even narrow ones: not selling competing products, not researching/developing/commercializing products in a field or directed to a target (even independently), not running ads for or promoting the other party's competitors, not being associated with or endorsing a competitor's product, not selling to the other party's customers in a territory after termination. These are often short and specific: flag them.",
+        "the exclusive appointment itself (Exclusivity); non-solicitation of employees; confidentiality. A clause can be both Exclusivity and Non-Compete."),
     "Uncapped Liability": (
         "Is a party's liability uncapped for a breach, including uncapped liability for a particular type of breach such as IP infringement or breach of confidentiality?",
         "carve-outs from a limitation of liability: 'the foregoing limitation shall not apply to indemnification, confidentiality, gross negligence or wilful misconduct'.",

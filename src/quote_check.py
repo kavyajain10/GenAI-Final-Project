@@ -8,6 +8,13 @@ Both sides are normalised first: curly quotes and dashes become plain ASCII,
 all whitespace (spaces, line breaks, tabs) collapses to one space, and case is
 ignored. A quote with "..." in it is split into parts; every part must appear,
 in order.
+
+If the exact match fails, a second, word-level check allows the CONTRACT to
+have a few extra words inside the quoted passage (CUAD texts often have page
+footers like "40 Source: AIMMUNE THERAPEUTICS, INC., 8-K" in the middle of a
+clause, or the model drops a word). Every word of the quote must still appear,
+in order, so a quote with invented words still fails. Set allow_gaps=False to
+turn this off.
 """
 import re
 
@@ -47,7 +54,40 @@ def normalise(text):
     return _normalise_with_map(text)[0]
 
 
-def find_quote(quote, contract):
+MAX_GAP_WORDS = 15         # extra contract words allowed between two quote words
+MAX_TOTAL_GAP = 0.3        # ... and in total, as a share of the quote's length
+_WORD = re.compile(r"[a-z0-9]+(?:['$%.,-][a-z0-9]+)*|\$|%")
+
+
+def _gap_match(quote, contract):
+    q = _WORD.findall(normalise(quote.replace("...", " ").replace("\u2026", " ")))
+    if len(q) < 8:
+        return None
+    norm_c, idx = _normalise_with_map(contract)
+    words = [(m.group(), m.start(), m.end()) for m in _WORD.finditer(norm_c)]
+    budget = max(MAX_GAP_WORDS, int(MAX_TOTAL_GAP * len(q)))
+    for i, (w, _, _) in enumerate(words):
+        if w != q[0]:
+            continue
+        j, skipped, ok = i, 0, True
+        for qw in q[1:]:
+            k = j + 1
+            while k < len(words) and k - j - 1 <= MAX_GAP_WORDS and words[k][0] != qw:
+                k += 1
+            if k >= len(words) or words[k][0] != qw:
+                ok = False
+                break
+            skipped += k - j - 1
+            if skipped > budget:
+                ok = False
+                break
+            j = k
+        if ok:
+            return idx[words[i][1]], idx[words[j][2] - 1] + 1
+    return None
+
+
+def find_quote(quote, contract, allow_gaps=True):
     """Character span of `quote` in `contract`, or None if it isn't there."""
     if not quote or not quote.strip():
         return None
@@ -62,7 +102,7 @@ def find_quote(quote, contract):
     for p in parts:
         j = norm_c.find(p, pos)
         if j < 0:
-            return None
+            return _gap_match(quote, contract) if allow_gaps else None
         if first is None:
             first = j
         pos = j + len(p)
@@ -90,6 +130,11 @@ if __name__ == "__main__":
         "",
         "including online sales ... During the Term",                    # parts out of order
     ]
+    real.append("sell any product that competes with the Products in the Territory including online sales")  # page-break style gap
+    contract2 = "Aimmune will be entitled, during the period 40\n\nSource: AIMMUNE THERAPEUTICS, INC., 8-K, 2/5/2020\n\nending on the last day"
+    assert quote_is_real("Aimmune will be entitled, during the period ending on the last day", contract2)
+    assert not quote_is_real("Aimmune will be entitled, during the period ending on the first day", contract2)
+    assert not find_quote("Aimmune will be entitled, during the period ending on the last day", contract2, allow_gaps=False)
     for q in real:
         assert quote_is_real(q, contract), q
     for q in fake:
