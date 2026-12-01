@@ -1,0 +1,42 @@
+LLM: gemini / gemini-3.5-flash-lite
+1/20 2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding A
+2/20 ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT
+3/20 ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE A
+4/20 ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT
+5/20 ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGRE
+6/20 ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT
+7/20 ADMA BioManufacturing, LLC -  Amendment #3 to Manufacturing Agreement 
+8/20 ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT
+9/20 ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)
+10/20 AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT
+11/20 AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement
+12/20 ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT
+13/20 AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT
+14/20 AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT
+15/20 AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTIN
+16/20 ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT
+17/20 ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEME
+18/20 ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT
+19/20 ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT
+20/20 ATHENSBANCSHARESCORP_11_02_2009-EX-1.2-AGENCY AGREEMENT , 2009
+                                    precision  recall  absent_acc  made_up_rate  n_present  n_absent
+clause                                                                                              
+Non-Compete                              0.33    0.33        0.86          0.00          6        14
+Cap On Liability                         0.80    0.44        1.00          0.17          9        11
+Post-Termination Services                0.29    0.50        0.42          0.00          8        12
+Minimum Commitment                       0.71    0.56        1.00          0.00          9        11
+Exclusivity                              0.86    0.67        0.91          0.12          9        11
+Liquidated Damages                       0.67    0.67        0.94          0.00          3        17
+Renewal Term                             0.50    0.67        0.94          0.20          3        17
+Uncapped Liability                       0.50    0.67        0.94          0.00          3        17
+Insurance                                0.71    0.83        0.86          0.00          6        14
+Termination For Convenience              0.89    0.89        0.91          0.00          9        11
+Anti-Assignment                          0.92    0.92        0.86          0.07         13         7
+Change Of Control                        1.00    1.00        1.00          0.00          1        19
+Governing Law                            1.00    1.00        1.00          0.00         17         3
+Ip Ownership Assignment                  0.75    1.00        0.86          0.11          6        14
+Notice Period To Terminate Renewal       0.75    1.00        0.94          0.00          3        17
+
+Overall: {'precision': 0.72, 'recall': 0.75, 'absent_acc': 0.9, 'made_up_rate': 0.04}
+
+20 contracts in 79s | LLM calls 18 (+2 from cache) | 121,126 in / 14,006 out tokens | 0 clause types missing from answers

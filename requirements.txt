@@ -133,3 +133,7 @@ webcolors==25.10.0
 webencodings==0.6.1
 websocket-client==1.9.2
 widgetsnbextension==4.0.16
+google-genai==3.6.1
+python-dotenv==1.2.4
+ollama==0.6.4
+pydantic==2.14.4
