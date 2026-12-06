@@ -1,0 +1,2 @@
+system,contracts,precision,recall,absent_acc,made_up_rate,sec_per_contract,in_tokens_per_contract,out_tokens_per_contract,llm_calls_per_contract,timed_on
+full,100,0.8,0.84,0.91,0.02,19.8,13576,928,1,98 uncached

@@ -1,0 +1,16 @@
+system,clause,precision,recall,absent_acc,made_up_rate,n_present,n_absent
+full,Liquidated Damages,0.75,0.55,0.98,0.18,11,89
+full,Post-Termination Services,0.43,0.58,0.75,0.03,33,67
+full,Change Of Control,0.57,0.63,0.91,0.0,19,81
+full,Minimum Commitment,0.64,0.64,0.88,0.0,36,64
+full,Uncapped Liability,0.81,0.65,0.96,0.15,20,80
+full,Termination For Convenience,0.84,0.79,0.9,0.04,39,61
+full,Ip Ownership Assignment,0.63,0.81,0.89,0.0,21,79
+full,Non-Compete,0.68,0.83,0.93,0.0,18,82
+full,Insurance,0.93,0.87,0.99,0.03,30,70
+full,Exclusivity,0.66,0.89,0.8,0.0,35,65
+full,Cap On Liability,0.96,0.9,0.96,0.01,48,52
+full,Notice Period To Terminate Renewal,0.8,0.91,0.94,0.0,22,78
+full,Anti-Assignment,0.94,0.94,0.93,0.01,72,28
+full,Renewal Term,0.88,0.97,0.94,0.0,31,69
+full,Governing Law,0.99,0.98,0.93,0.01,85,15

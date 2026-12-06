@@ -1,0 +1,31 @@
+system,clause,precision,recall,absent_acc,made_up_rate,n_present,n_absent
+tfidf,Insurance,0.0,0.0,1.0,0.0,2,1
+tfidf,Post-Termination Services,0.5,0.33,,0.0,3,0
+tfidf,Governing Law,0.67,0.67,,0.0,3,0
+tfidf,Anti-Assignment,1.0,1.0,1.0,0.0,2,1
+tfidf,Cap On Liability,1.0,1.0,1.0,0.0,2,1
+tfidf,Exclusivity,0.5,1.0,0.5,0.0,1,2
+tfidf,Minimum Commitment,0.5,1.0,0.5,0.0,1,2
+tfidf,Non-Compete,1.0,1.0,1.0,0.0,1,2
+tfidf,Renewal Term,1.0,1.0,1.0,0.0,1,2
+tfidf,Uncapped Liability,1.0,1.0,1.0,0.0,1,2
+tfidf,Change Of Control,0.0,,0.33,0.0,0,3
+tfidf,Ip Ownership Assignment,,,1.0,0.0,0,3
+tfidf,Liquidated Damages,,,1.0,0.0,0,3
+tfidf,Notice Period To Terminate Renewal,0.0,,0.67,0.0,0,3
+tfidf,Termination For Convenience,0.0,,0.67,0.0,0,3
+pipeline,Post-Termination Services,0.5,0.33,,0.0,3,0
+pipeline,Anti-Assignment,0.5,0.5,1.0,0.0,2,1
+pipeline,Insurance,1.0,0.5,1.0,0.0,2,1
+pipeline,Cap On Liability,1.0,1.0,1.0,0.0,2,1
+pipeline,Exclusivity,1.0,1.0,1.0,0.0,1,2
+pipeline,Governing Law,1.0,1.0,,0.0,3,0
+pipeline,Minimum Commitment,0.33,1.0,0.0,0.0,1,2
+pipeline,Non-Compete,1.0,1.0,1.0,0.0,1,2
+pipeline,Renewal Term,0.5,1.0,0.5,0.0,1,2
+pipeline,Uncapped Liability,1.0,1.0,1.0,0.0,1,2
+pipeline,Change Of Control,,,1.0,0.0,0,3
+pipeline,Ip Ownership Assignment,,,1.0,0.0,0,3
+pipeline,Liquidated Damages,,,1.0,0.0,0,3
+pipeline,Notice Period To Terminate Renewal,0.0,,0.67,0.0,0,3
+pipeline,Termination For Convenience,,,1.0,0.0,0,3
