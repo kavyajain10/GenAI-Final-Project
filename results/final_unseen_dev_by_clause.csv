@@ -1,0 +1,16 @@
+system,clause,precision,recall,absent_acc,made_up_rate,n_present,n_absent
+tfidf,Liquidated Damages,0.47,0.4,0.97,0.0,35,275
+tfidf,Change Of Control,0.32,0.41,0.79,0.0,79,231
+tfidf,Post-Termination Services,0.35,0.46,0.71,0.0,112,198
+tfidf,Non-Compete,0.48,0.53,0.87,0.0,74,236
+tfidf,Exclusivity,0.51,0.55,0.81,0.0,109,201
+tfidf,Insurance,0.56,0.57,0.96,0.0,103,207
+tfidf,Ip Ownership Assignment,0.58,0.57,0.92,0.0,76,234
+tfidf,Minimum Commitment,0.54,0.58,0.87,0.0,97,213
+tfidf,Termination For Convenience,0.49,0.62,0.73,0.0,103,207
+tfidf,Uncapped Liability,0.44,0.72,0.79,0.0,67,243
+tfidf,Renewal Term,0.69,0.77,0.87,0.0,112,198
+tfidf,Notice Period To Terminate Renewal,0.68,0.8,0.91,0.0,66,244
+tfidf,Cap On Liability,0.87,0.86,0.91,0.0,175,135
+tfidf,Anti-Assignment,0.89,0.87,0.87,0.0,231,79
+tfidf,Governing Law,0.94,0.94,0.89,0.0,265,45
