@@ -41,12 +41,12 @@ GUIDE = {
         "termination that depends on a specific event or condition, even if 'in its sole discretion': breach, insolvency, change of control, non-payment, failure to agree on a statement of work or price, a regulatory action, a third party's decision, a missed milestone or target; non-renewal at the end of a term."),
     "Post-Termination Services": (
         "Is a party subject to obligations after termination or expiration, such as transition, payment, transfer of IP, wind-down, last-buy or similar commitments?",
-        "a continuing business relationship or commercial right after the contract ends: transition or changeover assistance, sell-off of remaining inventory, payments or commissions still owed on orders after termination, licences that continue after expiration, purchase options exercised after termination, keeping and allowing audit of records for N years after, completing open orders, assigning third-party agreements or regulatory filings back.",
-        "simple clean-up duties: returning or destroying documents, materials, work product or confidential information; ceasing to use the other party's name, marks or likeness; paying debts or distributing assets when a joint venture dissolves; a generic list of sections that 'survive termination'; confidentiality continuing; the right to terminate itself. When in doubt, found=false."),
+        "a continuing business relationship or commercial right after the contract ends: transition or changeover assistance, sell-off of remaining inventory, payments or commissions still owed on orders after termination, licences that continue after expiration, purchase options exercised after termination (including options to buy inventory or supplies), keeping and allowing audit of records for N years after, keeping insurance for N years after, continuing to provide services or allow use of facilities for a period after expiry, completing open orders, assigning or winding down customer contracts, assigning third-party agreements or regulatory filings back.",
+        "simple clean-up duties: returning or destroying documents, materials, work product or confidential information; ceasing to use the other party's name, marks or likeness; paying debts, liquidating or winding up, or distributing assets when a joint venture or partnership dissolves; who owns or may dispose of property after the contract ends (unless one party must transfer it to the other, or may keep selling it); payments or rights that accrued BEFORE termination surviving; a generic list of sections that 'survive termination' (survival lists are almost never labelled); confidentiality, indemnity or other obligations simply continuing; ceasing to use names, marks or logos; the right to terminate itself. When in doubt, found=false."),
     "Exclusivity": (
         "Is there an exclusive dealing commitment with the counterparty?",
-        "appointing an exclusive (or 'sole and exclusive') distributor, agent, supplier or licensee; granting an EXCLUSIVE licence; buying all requirements from one party; a party promising not to sell or license the same goods/services/rights to any third party.",
-        "statements that the relationship is NON-exclusive or that a party MAY deal with others (that is the opposite of exclusivity); 'sole responsibility' for a task; a party agreeing not to develop or sell competing products itself (that is Non-Compete)."),
+        "appointing an exclusive (or 'sole and exclusive') distributor, agent, supplier, sponsor or licensee; granting an EXCLUSIVE licence or exclusive right; buying all requirements from one party, or promising to buy or procure the products only from the other party ('shall not purchase from any other source'); a party promising not to sell, license or provide the same goods/services/rights to any third party; being the exclusive sponsor or advertiser in a category; rules on keeping or losing exclusivity (e.g. if targets are missed).",
+        "statements that the relationship is NON-exclusive or that a party MAY deal with others (that is the opposite of exclusivity); 'exclusive' or 'exclusively' describing something else: the purpose of a venture, who has authority to act or sign, exclusive jurisdiction or venue, an exclusive remedy, a party's exclusive property or ownership; 'preferred' supplier or partner status with no promise to avoid others; 'sole responsibility' for a task; a party agreeing not to develop or sell competing products itself (that is Non-Compete)."),
     "Renewal Term": (
         "What is the renewal term after the initial term expires, including automatic extensions and extensions at one party's option?",
         "'shall automatically renew for successive one-year terms', 'continue from year to year', 'Distributor has the option to renew for 3 years', extension periods.",
@@ -57,19 +57,19 @@ GUIDE = {
         "a party's own optional insurance; insurance mentioned only inside an indemnity clause without a requirement to carry it."),
     "Minimum Commitment": (
         "Is there a minimum order size, minimum amount or minimum units per period that one party must buy, pay or achieve?",
-        "minimum purchase or order quantities, annual minimum payments or royalties, minimum fees or charges, sales targets or quotas the party must meet (often with termination if missed).",
+        "minimum purchase or order quantities, annual minimum payments or royalties, minimum fees or charges, sales targets or quotas the party must meet (often with termination if missed); guaranteed minimum deliveries ('a guaranteed minimum of 3,000,000 impressions per month', 'not less than ten programs at all times'); 'no less than' / 'at least' amounts a party must buy, pay, spend or supply; minimum payment schedules or tables; paying a fee for a minimum number of months. The word 'minimum' is often absent.",
         "forecasts that are not binding; maximum quantities; prices alone."),
     "Ip Ownership Assignment": (
         "Does intellectual property created by one party become the property of the counterparty, under the contract or upon certain events?",
         "something one party creates or holds (inventions, improvements, work product, web pages, data, copyrights, regulatory filings) becomes owned by, or must be assigned to, the OTHER party: 'hereby assigns all right, title and interest', work made for hire, 'shall be owned exclusively by Company', 'will assign the IND to'.",
-        "a licence (use rights) without ownership transfer; a party keeping or confirming ownership of its OWN IP, names or trademarks, including goodwill in a party's marks 'inuring to' or 'vesting in' that same party; employee invention-assignment policies inside one party; assignment of the contract itself (Anti-Assignment)."),
+        "a licence (use rights) without ownership transfer; a party keeping or confirming ownership of its OWN IP, names or trademarks, including goodwill in a party's marks 'inuring to' or 'vesting in' that same party; employee invention-assignment policies inside one party; assignment of the contract itself (Anti-Assignment); records, data or materials simply being 'the property of' a party; WHEREAS recitals; each party keeping its own improvements or developments."),
     "Change Of Control": (
         "Can a party terminate, or is consent or notice required, if the counterparty undergoes a change of control (merger, stock sale, sale of all or substantially all assets)?",
         "termination rights or consent/notice duties triggered by merger, acquisition, change of ownership or control.",
         "ordinary assignment consent with no mention of merger/control (that is Anti-Assignment)."),
     "Non-Compete": (
         "Is a party restricted from competing with the counterparty, or from operating in a certain geography, business or technology sector?",
-        "any restriction on a party's own competitive activity, even narrow ones: not selling competing products, not researching/developing/commercializing products in a field or directed to a target (even independently), not running ads for or promoting the other party's competitors, not being associated with or endorsing a competitor's product, not selling to the other party's customers in a territory after termination. These are often short and specific: flag them.",
+        "any restriction on a party's own competitive activity, even narrow ones: not selling competing products, not researching/developing/commercializing products in a field or directed to a target (even independently), not running ads for or promoting the other party's competitors, not being associated with or endorsing a competitor's product, not selling to the other party's customers in a territory after termination, not dealing with or selling data to the other party's named competitors, not entering a competing transaction in a field. These are often short and specific: flag them.",
         "the exclusive appointment itself (Exclusivity); non-solicitation of employees; confidentiality. A clause can be both Exclusivity and Non-Compete."),
     "Uncapped Liability": (
         "Is a party's liability uncapped for a breach, including uncapped liability for a particular type of breach such as IP infringement or breach of confidentiality?",
@@ -93,7 +93,7 @@ GUIDE = {
         "assignment of IP ownership (Ip Ownership Assignment)."),
     "Liquidated Damages": (
         "Does the contract award liquidated damages for breach, or a fee upon termination?",
-        "'liquidated damages', termination fees, fixed penalties or service credits for missing deadlines or service levels.",
+        "'liquidated damages', termination or early-cancellation fees ('agrees to pay a cancellation fee of $5,000 per month remaining'), fixed amounts or percentages payable on breach or 'as a penalty', service credits for missing deadlines or service levels, how a termination fee is calculated, and caps on these amounts.",
         "ordinary payment obligations or refunds; general damages."),
 }
 DEFINITIONS = {k: v[0] for k, v in GUIDE.items()}
@@ -103,7 +103,10 @@ CLAUSE_TYPES = list(DEFINITIONS)
 class ClauseAnswer(BaseModel):
     clause_type: str
     found: bool
-    quote: str            # exact text from the excerpts, "" if not found
+    quotes: list[str]     # 1-3 exact passages from the excerpts, [] if not found
+
+
+MAX_QUOTES = 3
 
 
 class ContractAnswer(BaseModel):
@@ -122,8 +125,10 @@ Rules:
 1. Return one entry for each of the {n} clause types, using the names exactly as written above.
 2. found=true only if an excerpt clearly contains the clause as defined, using the Counts / Does not count notes. If unsure, found=false.
 3. One passage can count for more than one clause type (e.g. a liability clause can be both Cap On Liability and Uncapped Liability). Quote it for each.
-4. The quote must be copied character for character from ONE excerpt: same words, same order, same capitalization, no paraphrase, no "...", no words added or dropped, no [Excerpt N] label. Quote the 1 to 3 sentences that make up the clause, not the whole excerpt, and do not join text from different excerpts.
-5. If the clause is not there: found=false and quote=""."""
+4. A clause type is often spread over several places (e.g. a termination fee and how it is calculated, or several post-termination duties). Give up to 3 quotes per clause type, the strongest first: one quote per separate passage. Do not pad with weak matches.
+5. Each quote must be copied character for character from ONE excerpt: same words, same order, same capitalization, no paraphrase, no "...", no words added or dropped, no [Excerpt N] label. Quote the 1 to 3 sentences that make up the clause, not the whole excerpt, and do not join text from different excerpts.
+6. If the clause is not there: found=false and quotes=[].
+7. Before marking found=true, check that the passage actually answers that clause type's question. A passage that only shares a word with it ('exclusive', 'terminate', 'minimum', 'compete', 'survive') is not enough."""
 
 
 def build_prompt(top_chunks):
@@ -151,14 +156,21 @@ def analyze_contract(text, retriever):
     for clause in CLAUSE_TYPES:
         a = by_type.get(clause.lower())
         r = {"clause": clause, "found": False, "quote": "", "span": None,
+             "quotes": [], "spans": [], "quotes_given": 0, "quotes_fake": 0,
              "made_up": False, "missing_from_answer": a is None}
-        if a and a.found and a.quote.strip():
-            r["quote"] = a.quote
-            span = find_quote(a.quote, text)                # step 5: quote check
+        given = [q for q in (a.quotes if a and a.found else []) if q.strip()][:MAX_QUOTES]
+        for q in given:
+            span = find_quote(q, text)                      # step 4: quote check
             if span:
-                r.update(found=True, span=list(span))
+                r["quotes"].append(q)
+                r["spans"].append(list(span))
             else:
-                r["made_up"] = True                         # thrown out, counted
+                r["quotes_fake"] += 1                       # thrown out, counted
+        r["quotes_given"] = len(given)
+        if r["quotes"]:
+            r.update(found=True, quote=r["quotes"][0], span=r["spans"][0])
+        elif given:
+            r.update(made_up=True, quote=given[0])          # every quote was made up
         results[clause] = r
     return results
 
@@ -167,6 +179,20 @@ def analyze_contract(text, retriever):
 def overlaps(span, gold):
     s, e = span
     return any(s < ge and gs < e for gs, ge in gold)
+
+
+def is_correct(r, gold):
+    """found, CUAD has the clause, and ANY returned quote overlaps CUAD's text.
+    gold: {clause_type: [(start, end), ...]}."""
+    spans = r.get("spans") or ([r["span"]] if r.get("span") else [])
+    return bool(r["found"] and r["clause"] in gold and any(overlaps(s, gold[r["clause"]]) for s in spans))
+
+
+def made_up_rate(g):
+    """Share of quotes that failed the quote check (per quote when several are given)."""
+    if "quotes_given" in g and g.quotes_given.notna().any():
+        return round(g.quotes_fake.fillna(0).sum() / max(1, g.quotes_given.fillna(0).sum()), 2)
+    return round(g.made_up.sum() / max(1, (g.found | g.made_up).sum()), 2)
 
 
 def score(rows):
@@ -181,7 +207,7 @@ def score(rows):
             "precision": round(said.correct.mean(), 2) if len(said) else None,
             "recall": round(present.correct.mean(), 2) if len(present) else None,
             "absent_acc": round((~absent.found).mean(), 2) if len(absent) else None,
-            "made_up_rate": round(g.made_up.sum() / max(1, (g.found | g.made_up).sum()), 2),
+            "made_up_rate": made_up_rate(g),
             "n_present": len(present), "n_absent": len(absent),
         })
     table = pd.DataFrame(out).set_index("clause").sort_values("recall")
@@ -189,7 +215,7 @@ def score(rows):
         "precision": float(round(df[df.found].correct.mean(), 2)),
         "recall": float(round(df[df.gold_present].correct.mean(), 2)),
         "absent_acc": float(round((~df[~df.gold_present].found).mean(), 2)),
-        "made_up_rate": float(round(df.made_up.sum() / max(1, (df.found | df.made_up).sum()), 2)),
+        "made_up_rate": float(made_up_rate(df)),
     }
     return table, overall
 
@@ -200,13 +226,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
     ap.add_argument("--n", type=int, default=20, help="number of dev contracts")
+    ap.add_argument("--start", type=int, default=0, help="skip the first START dev contracts (tune on 50-99, report on 0-49)")
     ap.add_argument("--out", default=None, help="save every answer as JSONL")
     args = ap.parse_args()
 
     d = json.load(open(os.path.join(args.data, "CUADv1.json")))["data"]
     dev = set(json.load(open(os.path.join(args.data, "split.json")))["dev"])
     docs = {x["title"]: x for x in d if x["title"] in dev}     # dev only
-    titles = sorted(docs)[: args.n]
+    titles = sorted(docs)[args.start: args.start + args.n]
 
     print(f"LLM: {llm.BACKEND} / {llm.model_name()}")
     retriever = Retriever()
@@ -220,7 +247,7 @@ if __name__ == "__main__":
         for clause, r in analyze_contract(text, retriever).items():
             r["contract"] = title
             r["gold_present"] = clause in gold
-            r["correct"] = bool(r["found"] and clause in gold and overlaps(r["span"], gold[clause]))
+            r["correct"] = is_correct(r, gold)
             rows.append(r)
         print(f"{i + 1}/{len(titles)} {title[:70]}", flush=True)
 

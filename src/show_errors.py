@@ -54,7 +54,9 @@ if args.clauses:
             ex = [r for r in rows if r["clause"] == c and r["kind"] == kind][: args.k]
             for r in ex:
                 print(f"\n[{kind}] {r['contract'][:70]}")
-                if r["quote"]:
-                    print("  MODEL:", short(r["quote"]) + ("   (made up)" if r.get("made_up") else ""))
+                for q in (r.get("quotes") or ([r["quote"]] if r["quote"] else [])):
+                    print("  MODEL:", short(q))
+                if r.get("made_up"):
+                    print("  MODEL:", short(r["quote"]), "  (made up)")
                 for g in gold.get((r["contract"], c), [])[:2]:
                     print("  CUAD: ", short(g))

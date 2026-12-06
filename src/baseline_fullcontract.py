@@ -20,7 +20,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import llm
-from extract import CLAUSE_TYPES, analyze_contract, overlaps, score
+from extract import CLAUSE_TYPES, analyze_contract, is_correct, score
 
 
 # Retrieval only shortens the prompt for long contracts: under ~3,000 words the merged
@@ -76,7 +76,7 @@ if __name__ == "__main__":
         for clause, r in analyze_contract(text, WholeContract()).items():
             r["contract"] = title
             r["gold_present"] = clause in gold
-            r["correct"] = bool(r["found"] and clause in gold and overlaps(r["span"], gold[clause]))
+            r["correct"] = is_correct(r, gold)
             rows.append(r)
         per_contract.append((llm.STATS["input_tokens"] - tokens_before, time.time() - t1))
         print(f"{i + 1}/{len(titles)} {title[:60]}  ({len(text.split()):,} words, "
