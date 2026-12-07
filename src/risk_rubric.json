@@ -1,0 +1,1394 @@
+{
+ "version": "2.0",
+ "how_scoring_works": "Each clause: AI picks one value per parameter. score = sum(weight * value score). Range 0 to 3. Overrides are checked first.",
+ "unclear_score": 1.5,
+ "bands": {
+  "low_below": 1.5,
+  "high_from": 2.2
+ },
+ "party_note": "Values containing 'you'/'other' are party-relative. The AI answers with party_a/party_b; code scores twice, once for each party.",
+ "contract_types": {
+  "supply_distribution": {
+   "means": "supply, distribution, reseller, manufacturing, agency, franchise, sponsorship, endorsement, marketing",
+   "title_words": [
+    "DISTRIBUT",
+    "SUPPLY",
+    "RESELL",
+    "MANUFACTUR",
+    "AGENCY",
+    "FRANCHISE",
+    "SPONSOR",
+    "ENDORSE",
+    "MARKETING",
+    "PROMOTION",
+    "AFFILIATE"
+   ]
+  },
+  "licensing": {
+   "means": "licence or IP agreements",
+   "title_words": [
+    "LICENS",
+    "INTELLECTUAL PROPERTY",
+    "IP AGREEMENT",
+    "TRADEMARK"
+   ]
+  },
+  "services": {
+   "means": "services, outsourcing, consulting, hosting, maintenance, transportation",
+   "title_words": [
+    "SERVICE",
+    "OUTSOURC",
+    "CONSULT",
+    "HOSTING",
+    "MAINTENANCE",
+    "TRANSPORT"
+   ]
+  },
+  "collaboration": {
+   "means": "development, collaboration, joint venture, strategic alliance, co-branding",
+   "title_words": [
+    "DEVELOPMENT",
+    "COLLABORATION",
+    "JOINT VENTURE",
+    "STRATEGIC ALLIANCE",
+    "CO-BRANDING",
+    "ALLIANCE"
+   ]
+  },
+  "other": {
+   "means": "anything else",
+   "title_words": []
+  }
+ },
+ "clause_types": {
+  "Cap On Liability": {
+   "plain": "Limits how much a party can be made to pay if things go wrong.",
+   "linked_with": "Uncapped Liability",
+   "if_missing": {
+    "flag": "warn",
+    "message": "No limit on liability found: there is no ceiling on what either side can claim."
+   },
+   "parameters": {
+    "protected_party": {
+     "question": "Whose liability is limited (who is protected)?",
+     "weight": 0.3,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 0,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 1.5,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 3,
+       "means": "the other party"
+      }
+     }
+    },
+    "cap_form": {
+     "question": "How is the limit set?",
+     "weight": 0.4,
+     "party_relative": false,
+     "values": {
+      "excludes_indirect_only": {
+       "score": 1,
+       "means": "no money ceiling; only indirect/consequential damages are excluded"
+      },
+      "total_fees_or_12_months_or_more": {
+       "score": 1,
+       "means": "all fees paid, 12+ months of fees, or insurance limits"
+      },
+      "fixed_dollar_amount": {
+       "score": 1.5,
+       "means": "a stated dollar figure (size relative to deal unknown)"
+      },
+      "less_than_12_months_fees": {
+       "score": 2,
+       "means": "e.g. fees for the last 3 or 6 months, or for one order"
+      },
+      "refund_or_sole_remedy": {
+       "score": 3,
+       "means": "only a refund, repair/replace, or one named remedy"
+      }
+     }
+    },
+    "indirect_damages_excluded": {
+     "question": "Which damage types are excluded?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "none": {
+       "score": 0,
+       "means": "no damage types excluded"
+      },
+      "indirect_consequential": {
+       "score": 1,
+       "means": "indirect, incidental, special, consequential, punitive"
+      },
+      "includes_lost_profits": {
+       "score": 2,
+       "means": "also lost profits, revenue or data"
+      }
+     }
+    },
+    "claim_time_limit": {
+     "question": "Is there a deadline to bring a claim?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "none": {
+       "score": 0,
+       "means": "no deadline in the contract"
+      },
+      "one_year_or_more": {
+       "score": 1,
+       "means": "one year or longer"
+      },
+      "less_than_one_year": {
+       "score": 3,
+       "means": "under one year"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "protected_party": "you"
+     },
+     "level": "Low",
+     "reason": "Only your liability is limited; this protects you."
+    }
+   ]
+  },
+  "Uncapped Liability": {
+   "plain": "Exceptions to the cap: liability that has no limit.",
+   "linked_with": "Cap On Liability",
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "uncapped_party": {
+     "question": "Whose liability is unlimited?",
+     "weight": 0.55,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 1.5,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "carve_out_scope": {
+     "question": "What is left uncapped?",
+     "weight": 0.45,
+     "party_relative": false,
+     "values": {
+      "fraud_wilful_gross_negligence_only": {
+       "score": 1,
+       "means": "fraud, wilful misconduct, gross negligence (often cannot be capped by law anyway)"
+      },
+      "adds_confidentiality_or_ip": {
+       "score": 2,
+       "means": "also breach of confidentiality, data or IP infringement"
+      },
+      "indemnities_or_broad": {
+       "score": 3,
+       "means": "all indemnity obligations, or broad categories of breach"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "uncapped_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party has unlimited liability; you can recover in full."
+    }
+   ]
+  },
+  "Liquidated Damages": {
+   "plain": "A fixed amount or fee that must be paid on a breach or early exit.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "payer": {
+     "question": "Who must pay?",
+     "weight": 0.4,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "amount": {
+     "question": "How big is the amount?",
+     "weight": 0.35,
+     "party_relative": false,
+     "values": {
+      "service_credits_or_small": {
+       "score": 1,
+       "means": "service credits or a small percentage"
+      },
+      "fixed_sum_or_percent": {
+       "score": 2,
+       "means": "a fixed sum or a percentage of the contract value"
+      },
+      "remaining_fees_or_multiple": {
+       "score": 3,
+       "means": "all fees until end of term, a multiple of fees/salary, or forfeiting money already earned"
+      }
+     }
+    },
+    "trigger": {
+     "question": "What triggers it?",
+     "weight": 0.25,
+     "party_relative": false,
+     "values": {
+      "missed_deadline_or_service_level": {
+       "score": 1,
+       "means": "late delivery or a missed service level"
+      },
+      "early_termination": {
+       "score": 2,
+       "means": "ending the contract early"
+      },
+      "any_breach_or_restriction": {
+       "score": 3,
+       "means": "any breach, or breaking a restriction such as non-compete or non-solicit"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "payer": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party pays; this protects you."
+    }
+   ]
+  },
+  "Renewal Term": {
+   "plain": "What happens when the first term ends: does the contract renew, and how?",
+   "linked_with": "Notice Period To Terminate Renewal",
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "renewal_type": {
+     "question": "How does it renew?",
+     "weight": 0.45,
+     "party_relative": true,
+     "values": {
+      "automatic": {
+       "score": 3,
+       "means": "renews by itself unless someone gives notice"
+      },
+      "other_option": {
+       "score": 2,
+       "means": "the other party alone can choose to renew"
+      },
+      "you_option": {
+       "score": 0,
+       "means": "you alone can choose to renew"
+      },
+      "mutual_agreement": {
+       "score": 0,
+       "means": "only if both agree"
+      }
+     }
+    },
+    "renewal_length": {
+     "question": "How long is each renewal?",
+     "weight": 0.3,
+     "party_relative": false,
+     "values": {
+      "one_month_or_less": {
+       "score": 0,
+       "means": "month to month or shorter"
+      },
+      "up_to_one_year": {
+       "score": 1,
+       "means": "more than a month, up to a year"
+      },
+      "one_to_three_years": {
+       "score": 2,
+       "means": "more than 1 year, up to 3"
+      },
+      "more_than_three_years": {
+       "score": 3,
+       "means": "over 3 years"
+      }
+     },
+     "by_contract_type": {
+      "supply_distribution": {
+       "one_to_three_years": 1.5
+      },
+      "licensing": {
+       "one_to_three_years": 1.5
+      }
+     }
+    },
+    "renewal_limit": {
+     "question": "How many times can it renew?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "limited": {
+       "score": 0,
+       "means": "a set number of renewals"
+      },
+      "unlimited": {
+       "score": 2,
+       "means": "successive renewals with no end"
+      }
+     }
+    },
+    "terms_on_renewal": {
+     "question": "Can the other side change price/terms on renewal?",
+     "weight": 0.1,
+     "party_relative": true,
+     "values": {
+      "same_terms": {
+       "score": 0,
+       "means": "same terms, or not mentioned"
+      },
+      "you_sets_new_terms": {
+       "score": 0,
+       "means": "you can set new rates or terms on renewal"
+      },
+      "other_sets_new_terms": {
+       "score": 3,
+       "means": "renews at the other party's then-current rates or terms"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "renewal_type": "you_option"
+     },
+     "level": "Low",
+     "reason": "Only you decide whether to renew."
+    },
+    {
+     "if": {
+      "renewal_type": "mutual_agreement"
+     },
+     "level": "Low",
+     "reason": "It renews only if you agree."
+    },
+    {
+     "if": {
+      "renewal_length": "one_month_or_less"
+     },
+     "level": "Low",
+     "reason": "Rolls month to month; easy to leave."
+    }
+   ]
+  },
+  "Notice Period To Terminate Renewal": {
+   "plain": "How far in advance you must say 'do not renew'.",
+   "linked_with": "Renewal Term",
+   "if_missing": {
+    "flag": "warn_if_auto_renews",
+    "message": "The contract auto-renews but no notice period was found: check how to stop it."
+   },
+   "parameters": {
+    "notice_length": {
+     "question": "How much notice is needed to stop renewal?",
+     "weight": 0.6,
+     "party_relative": false,
+     "values": {
+      "30_days_or_less": {
+       "score": 0,
+       "means": "30 days or less"
+      },
+      "31_to_60_days": {
+       "score": 1.25,
+       "means": "31 to 60 days"
+      },
+      "61_to_90_days": {
+       "score": 2.5,
+       "means": "61 to 90 days"
+      },
+      "more_than_90_days": {
+       "score": 3,
+       "means": "over 90 days (e.g. 120, 180 days, 6 months)"
+      }
+     }
+    },
+    "who_can_stop": {
+     "question": "Who is allowed to stop the renewal?",
+     "weight": 0.25,
+     "party_relative": true,
+     "values": {
+      "both": {
+       "score": 0,
+       "means": "either party"
+      },
+      "you": {
+       "score": 0,
+       "means": "only you"
+      },
+      "other": {
+       "score": 3,
+       "means": "only the other party"
+      }
+     }
+    },
+    "narrow_window": {
+     "question": "Must notice be given inside a short window?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "no": {
+       "score": 0,
+       "means": "any time before the deadline"
+      },
+      "yes": {
+       "score": 3,
+       "means": "only within a short window (e.g. 'not earlier than 120 and not later than 90 days')"
+      }
+     }
+    }
+   },
+   "overrides": []
+  },
+  "Termination For Convenience": {
+   "plain": "A party can end the contract without any reason, just by giving notice.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "warn",
+    "message": "Nobody can leave without a reason: you are locked in until the term ends."
+   },
+   "parameters": {
+    "who_can_terminate": {
+     "question": "Who can end the contract without a reason?",
+     "weight": 0.5,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 0,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 1,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 3,
+       "means": "the other party"
+      }
+     }
+    },
+    "notice_to_you": {
+     "question": "How much warning do you get before it ends?",
+     "weight": 0.3,
+     "party_relative": false,
+     "values": {
+      "none_or_immediate": {
+       "score": 3,
+       "means": "immediately or no notice stated"
+      },
+      "up_to_30_days": {
+       "score": 2,
+       "means": "30 days or less"
+      },
+      "31_to_90_days": {
+       "score": 1,
+       "means": "31 to 90 days"
+      },
+      "more_than_90_days": {
+       "score": 0,
+       "means": "over 90 days"
+      }
+     },
+     "by_contract_type": {
+      "supply_distribution": {
+       "31_to_90_days": 2,
+       "up_to_30_days": 3
+      }
+     }
+    },
+    "exit_payment": {
+     "question": "Is money paid when someone exits early?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "you_get_paid": {
+       "score": 0,
+       "means": "you are paid for work done, wind-down costs or a fee"
+      },
+      "no_payment": {
+       "score": 1.5,
+       "means": "no payment either way"
+      },
+      "you_pay_to_exit": {
+       "score": 3,
+       "means": "you must pay a fee to leave"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "who_can_terminate": "you"
+     },
+     "level": "Low",
+     "reason": "Only you can walk away; this protects you."
+    }
+   ]
+  },
+  "Post-Termination Services": {
+   "plain": "Duties that continue after the contract ends.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "obligated_party": {
+     "question": "Who must keep doing things after the end?",
+     "weight": 0.25,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "obligation_type": {
+     "question": "What must they do?",
+     "weight": 0.35,
+     "party_relative": false,
+     "values": {
+      "keep_records_or_allow_audit": {
+       "score": 1,
+       "means": "keep records, allow audits"
+      },
+      "other": {
+       "score": 1.5,
+       "means": "something else"
+      },
+      "keep_paying": {
+       "score": 1.5,
+       "means": "keep paying royalties, commissions or fees"
+      },
+      "transition_or_keep_supplying": {
+       "score": 3,
+       "means": "help move to a new provider, keep supplying or servicing"
+      }
+     }
+    },
+    "duration": {
+     "question": "For how long?",
+     "weight": 0.25,
+     "party_relative": false,
+     "values": {
+      "up_to_6_months": {
+       "score": 1,
+       "means": "6 months or less"
+      },
+      "6_to_12_months": {
+       "score": 2,
+       "means": "over 6 months, up to a year"
+      },
+      "more_than_one_year": {
+       "score": 3,
+       "means": "over a year, or no end date"
+      }
+     }
+    },
+    "paid": {
+     "question": "Is this extra work paid?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "paid": {
+       "score": 0,
+       "means": "paid at normal or agreed rates"
+      },
+      "unpaid": {
+       "score": 3,
+       "means": "free, or at your own cost"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "obligated_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party owes post-termination duties; this helps you."
+    }
+   ]
+  },
+  "Non-Compete": {
+   "plain": "Stops a party from competing in a business, product area or region.",
+   "linked_with": "Exclusivity",
+   "if_missing": {
+    "flag": "good",
+    "message": "No non-compete found: you are free to work with competitors."
+   },
+   "parameters": {
+    "restricted_party": {
+     "question": "Who is restricted?",
+     "weight": 0.3,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "duration": {
+     "question": "How long does it last?",
+     "weight": 0.25,
+     "party_relative": false,
+     "values": {
+      "during_term_only": {
+       "score": 1,
+       "means": "only while the contract runs"
+      },
+      "up_to_one_year_after": {
+       "score": 2,
+       "means": "up to 1 year after the end"
+      },
+      "more_than_one_year_after": {
+       "score": 3,
+       "means": "over 1 year after the end, or no end date"
+      }
+     },
+     "by_contract_type": {
+      "supply_distribution": {
+       "up_to_one_year_after": 1.5
+      },
+      "services": {
+       "during_term_only": 1.5,
+       "up_to_one_year_after": 2.5
+      }
+     }
+    },
+    "geography": {
+     "question": "Where does it apply?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "specific_territory": {
+       "score": 1,
+       "means": "a named city, state or region"
+      },
+      "country": {
+       "score": 2,
+       "means": "a whole country"
+      },
+      "worldwide_or_unstated": {
+       "score": 3,
+       "means": "worldwide, or no limit stated"
+      }
+     }
+    },
+    "activity_scope": {
+     "question": "What activity is restricted?",
+     "weight": 0.25,
+     "party_relative": false,
+     "values": {
+      "specific_product_or_customer": {
+       "score": 1,
+       "means": "one product, customer or named rival"
+      },
+      "competing_products_in_field": {
+       "score": 2,
+       "means": "any competing product in a field"
+      },
+      "entire_business": {
+       "score": 3,
+       "means": "any business that competes, broadly defined"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "restricted_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party is restricted; this protects you."
+    }
+   ]
+  },
+  "Exclusivity": {
+   "plain": "A party may deal only with the other party (or may not deal with anyone else).",
+   "linked_with": "Non-Compete",
+   "if_missing": {
+    "flag": "good",
+    "message": "No exclusivity found: you can work with others."
+   },
+   "parameters": {
+    "bound_party": {
+     "question": "Who is tied to deal only with the other?",
+     "weight": 0.35,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "scope": {
+     "question": "How broad is it?",
+     "weight": 0.25,
+     "party_relative": false,
+     "values": {
+      "narrow": {
+       "score": 1,
+       "means": "one product, customer group or small territory"
+      },
+      "broad_field_or_country": {
+       "score": 2,
+       "means": "a whole field or country"
+      },
+      "worldwide_all_products": {
+       "score": 3,
+       "means": "worldwide or all products"
+      }
+     }
+    },
+    "duration": {
+     "question": "How long?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "short": {
+       "score": 1,
+       "means": "under a year or a trial period"
+      },
+      "full_term": {
+       "score": 2,
+       "means": "the whole contract term"
+      },
+      "beyond_term": {
+       "score": 3,
+       "means": "longer than the term, or perpetual"
+      }
+     },
+     "by_contract_type": {
+      "licensing": {
+       "full_term": 1.5
+      }
+     }
+    },
+    "way_out": {
+     "question": "Can the bound party get out of it?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "yes": {
+       "score": 0,
+       "means": "ends on notice, or if targets are missed, or converts to non-exclusive"
+      },
+      "no": {
+       "score": 3,
+       "means": "no way out"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "bound_party": "other"
+     },
+     "level": "Low",
+     "reason": "The other party is exclusive to you; this benefits you."
+    }
+   ]
+  },
+  "Minimum Commitment": {
+   "plain": "A party must buy, sell or pay at least a minimum amount.",
+   "linked_with": "Exclusivity",
+   "if_missing": {
+    "flag": "good",
+    "message": "No minimum commitment found: you are not forced to buy or sell a set amount."
+   },
+   "parameters": {
+    "obligated_party": {
+     "question": "Who must meet the minimum?",
+     "weight": 0.3,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "shortfall_consequence": {
+     "question": "What happens if the minimum is missed?",
+     "weight": 0.4,
+     "party_relative": false,
+     "values": {
+      "none_stated": {
+       "score": 1,
+       "means": "nothing stated"
+      },
+      "lose_exclusivity_or_discount": {
+       "score": 2,
+       "means": "loses exclusivity, territory or a discount"
+      },
+      "termination": {
+       "score": 2,
+       "means": "the other party may terminate"
+      },
+      "pay_the_shortfall": {
+       "score": 3,
+       "means": "must pay the difference (take-or-pay)"
+      }
+     }
+    },
+    "increases": {
+     "question": "Does the minimum go up over time?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "flat": {
+       "score": 0,
+       "means": "stays the same"
+      },
+      "increases": {
+       "score": 3,
+       "means": "rises each year or period"
+      }
+     }
+    },
+    "period": {
+     "question": "Over what period is it measured?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "per_order_or_short": {
+       "score": 1,
+       "means": "per order, month or quarter"
+      },
+      "annual": {
+       "score": 2,
+       "means": "per year"
+      },
+      "multi_year_fixed": {
+       "score": 3,
+       "means": "a fixed total over several years"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "obligated_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party must meet a minimum; this benefits you."
+    }
+   ]
+  },
+  "Ip Ownership Assignment": {
+   "plain": "Intellectual property created or held by one party becomes owned by the other.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "receiving_party": {
+     "question": "Who ends up owning the IP?",
+     "weight": 0.4,
+     "party_relative": true,
+     "values": {
+      "other": {
+       "score": 3,
+       "means": "the other party gets your IP"
+      },
+      "both": {
+       "score": 1.5,
+       "means": "jointly owned"
+      },
+      "you": {
+       "score": 0,
+       "means": "you get the other party's IP"
+      }
+     }
+    },
+    "ip_scope": {
+     "question": "What IP is transferred?",
+     "weight": 0.4,
+     "party_relative": false,
+     "values": {
+      "specific_deliverables": {
+       "score": 1,
+       "means": "named deliverables or work product"
+      },
+      "improvements_to_their_products": {
+       "score": 1,
+       "means": "improvements to the receiving party's own products"
+      },
+      "all_ip_created": {
+       "score": 2,
+       "means": "everything created under the contract"
+      },
+      "includes_background_ip": {
+       "score": 3,
+       "means": "also IP that existed before the contract"
+      }
+     },
+     "by_contract_type": {
+      "services": {
+       "specific_deliverables": 0.5
+      },
+      "collaboration": {
+       "all_ip_created": 2.5
+      }
+     }
+    },
+    "license_back": {
+     "question": "Can the original owner still use it?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "yes": {
+       "score": 0,
+       "means": "gets a licence back"
+      },
+      "no": {
+       "score": 3,
+       "means": "no right to keep using it"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "receiving_party": "you"
+     },
+     "level": "Low",
+     "reason": "You receive the IP; this benefits you."
+    }
+   ]
+  },
+  "Change Of Control": {
+   "plain": "Rights triggered if a party is bought, merges or changes owner.",
+   "linked_with": "Anti-Assignment",
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "applies_to": {
+     "question": "Whose sale or merger triggers it?",
+     "weight": 0.4,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 2,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "consequence": {
+     "question": "What happens then?",
+     "weight": 0.45,
+     "party_relative": false,
+     "values": {
+      "notice_only": {
+       "score": 0.5,
+       "means": "just tell the other party"
+      },
+      "consent_required": {
+       "score": 2,
+       "means": "need the other party's consent"
+      },
+      "other_may_terminate": {
+       "score": 3,
+       "means": "the other party may end the contract"
+      },
+      "automatic_termination": {
+       "score": 3,
+       "means": "the contract ends automatically"
+      }
+     }
+    },
+    "acquirer": {
+     "question": "Does any buyer trigger it?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "competitor_only": {
+       "score": 0,
+       "means": "only if the buyer is a competitor"
+      },
+      "any": {
+       "score": 3,
+       "means": "any buyer"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "applies_to": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party's sale triggers it; this protects you."
+    },
+    {
+     "if": {
+      "consequence": "notice_only"
+     },
+     "level": "Low",
+     "reason": "Only a notice is needed; nothing changes."
+    }
+   ]
+  },
+  "Anti-Assignment": {
+   "plain": "A party cannot transfer the contract to someone else without consent.",
+   "linked_with": "Change Of Control",
+   "if_missing": {
+    "flag": "good",
+    "message": "No assignment restriction found: the contract can be transferred."
+   },
+   "parameters": {
+    "restricted_party": {
+     "question": "Who is restricted?",
+     "weight": 0.35,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 1.5,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "consent_standard": {
+     "question": "What permission is needed?",
+     "weight": 0.35,
+     "party_relative": false,
+     "values": {
+      "notice_only": {
+       "score": 0,
+       "means": "just notice"
+      },
+      "not_unreasonably_withheld": {
+       "score": 1,
+       "means": "consent, not to be unreasonably withheld"
+      },
+      "consent_no_standard": {
+       "score": 2,
+       "means": "consent, no standard stated"
+      },
+      "sole_discretion_or_prohibited": {
+       "score": 3,
+       "means": "consent in sole discretion, or transfer banned"
+      }
+     }
+    },
+    "exceptions": {
+     "question": "Any transfers allowed without consent?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "affiliates_and_merger": {
+       "score": 0,
+       "means": "to affiliates and in a merger or sale"
+      },
+      "affiliates_only": {
+       "score": 1.5,
+       "means": "to affiliates only"
+      },
+      "none": {
+       "score": 3,
+       "means": "no exceptions"
+      }
+     }
+    },
+    "void_if_breached": {
+     "question": "Is a transfer without consent void?",
+     "weight": 0.1,
+     "party_relative": false,
+     "values": {
+      "no": {
+       "score": 0,
+       "means": "not stated"
+      },
+      "yes": {
+       "score": 2,
+       "means": "'null and void'"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "restricted_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party is restricted; this protects you."
+    }
+   ]
+  },
+  "Governing Law": {
+   "plain": "Which place's law applies, and where disputes are heard.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "info",
+    "message": "No governing law stated: a court would decide which law applies."
+   },
+   "parameters": {
+    "law": {
+     "question": "Whose law applies?",
+     "weight": 0.6,
+     "party_relative": true,
+     "values": {
+      "you_home": {
+       "score": 0,
+       "means": "your home state or country"
+      },
+      "neutral_us_state": {
+       "score": 1,
+       "means": "a neutral US state such as New York or Delaware"
+      },
+      "foreign_to_both": {
+       "score": 2,
+       "means": "a country neither party is based in"
+      },
+      "other_home": {
+       "score": 2.5,
+       "means": "the other party's home state or country"
+      }
+     }
+    },
+    "forum": {
+     "question": "Where must disputes be heard?",
+     "weight": 0.4,
+     "party_relative": true,
+     "values": {
+      "you_home": {
+       "score": 0,
+       "means": "courts in your home area"
+      },
+      "not_stated": {
+       "score": 1,
+       "means": "not stated"
+      },
+      "neutral": {
+       "score": 1,
+       "means": "a neutral place"
+      },
+      "arbitration": {
+       "score": 1.5,
+       "means": "arbitration"
+      },
+      "other_home": {
+       "score": 3,
+       "means": "courts in the other party's home area"
+      }
+     }
+    }
+   },
+   "overrides": []
+  },
+  "Insurance": {
+   "plain": "A party must carry insurance for the other party's benefit.",
+   "linked_with": null,
+   "if_missing": {
+    "flag": "none",
+    "message": ""
+   },
+   "parameters": {
+    "insured_party": {
+     "question": "Who must carry insurance?",
+     "weight": 0.3,
+     "party_relative": true,
+     "values": {
+      "you": {
+       "score": 3,
+       "means": "the party we rate for"
+      },
+      "both": {
+       "score": 1.5,
+       "means": "both parties equally"
+      },
+      "other": {
+       "score": 0,
+       "means": "the other party"
+      }
+     }
+    },
+    "highest_limit": {
+     "question": "What is the highest required limit?",
+     "weight": 0.35,
+     "party_relative": false,
+     "values": {
+      "not_stated": {
+       "score": 1,
+       "means": "no amount stated"
+      },
+      "up_to_2m": {
+       "score": 1,
+       "means": "$2 million or less (e.g. $1M per occurrence / $2M aggregate)"
+      },
+      "2m_to_5m": {
+       "score": 2,
+       "means": "over $2M, up to $5M"
+      },
+      "over_5m": {
+       "score": 3,
+       "means": "over $5 million"
+      }
+     }
+    },
+    "coverage_types": {
+     "question": "What kind of cover?",
+     "weight": 0.2,
+     "party_relative": false,
+     "values": {
+      "general_liability_only": {
+       "score": 1,
+       "means": "general liability only"
+      },
+      "several_standard": {
+       "score": 2,
+       "means": "several standard types (auto, workers' comp, property)"
+      },
+      "specialist": {
+       "score": 3,
+       "means": "includes product, professional/E&O or cyber cover"
+      }
+     }
+    },
+    "extra_terms": {
+     "question": "Must they add the other party to the policy?",
+     "weight": 0.15,
+     "party_relative": false,
+     "values": {
+      "no": {
+       "score": 0,
+       "means": "not required"
+      },
+      "yes": {
+       "score": 1,
+       "means": "additional insured, waiver of subrogation or certificates required"
+      }
+     }
+    }
+   },
+   "overrides": [
+    {
+     "if": {
+      "insured_party": "other"
+     },
+     "level": "Low",
+     "reason": "Only the other party must insure; this protects you."
+    }
+   ]
+  }
+ },
+ "cross_clause_rules": [
+  {
+   "rule": "notice_needs_auto_renewal",
+   "means": "Notice Period is forced to Low unless Renewal Term renews automatically."
+  },
+  {
+   "rule": "show_pairs_together",
+   "means": "Cap + Uncapped Liability, and Renewal + Notice Period, are reported side by side."
+  }
+ ]
+}

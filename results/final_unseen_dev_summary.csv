@@ -1,2 +1,3 @@
 system,contracts,precision,recall,absent_acc,made_up_rate,sec_per_contract,in_tokens_per_contract,out_tokens_per_contract,llm_calls_per_contract,timed_on
 tfidf,310,0.65,0.71,0.86,0.0,0.0,0,0,0,310 uncached
+pipeline,310,0.78,0.87,0.89,0.01,5.0,9361,952,1,310 uncached
