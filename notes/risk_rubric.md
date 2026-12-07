@@ -7,7 +7,7 @@ How each clause type is scored. Rules: `src/risk_rubric.json`. Maths: `src/risk_
 1. AI #2 answers 2 to 4 multiple-choice questions about the quoted clause.
 2. Each answer has a score from 0 (safe) to 3 (risky).
 3. Clause score = sum of (weight x answer score). Weights add up to 1, so the score is 0 to 3.
-4. Level: **Low below 1.5, Medium 1.5 to below 2.2, High 2.2 and above.**
+4. Level: **Low below 1.3, Medium 1.3 to below 2.0, High 2.0 and above.**
 
 | Rule | Detail |
 |---|---|
@@ -21,7 +21,7 @@ How each clause type is scored. Rules: `src/risk_rubric.json`. Maths: `src/risk_
 
 Example: Notice Period, 120 days, either party can stop, no window = 0.60 x 3 + 0.25 x 0 + 0.15 x 0 = **1.80, Medium**.
 
-How the numbers were set: parameters and values come from the wording in CUAD's 410 dev contracts; weights and scores follow legal guides (sources at the end), with 0 = market standard; bands are about the 20th and 70th percentile of all answer combinations.
+How the numbers were set: parameters and values come from the wording in CUAD's 410 dev contracts; weights and scores follow legal guides (sources at the end), with 0 = market standard; bands come from AI #2's real scores on the 310 unseen dev contracts (3,772 clause scores, both sides): Low/Medium at about the 33rd percentile and Medium/High at about the 70th percentile of scores that are not overrides. On those contracts this gives Low 48%, Medium 29%, High 23% overall.
 
 ## 1. Cap On Liability
 

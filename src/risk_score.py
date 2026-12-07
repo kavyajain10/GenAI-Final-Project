@@ -1,11 +1,11 @@
 """Step 8: rules-based risk scoring. No AI in this file: it only does the maths.
 
-The rules live in src/risk_rubric.json (documented in docs/risk_rubric.md).
+The rules live in src/risk_rubric.json (documented in notes/risk_rubric.md).
 For each clause type the AI (src/rate.py) picks one value per parameter. This file
 turns those picks into a score:
 
     clause score = sum(parameter weight x value score)        range 0 to 3
-    Low < 1.5 <= Medium < 2.2 <= High                          (bands in the JSON)
+    Low < 1.3 <= Medium < 2.0 <= High                          (bands in the JSON)
 
 Party-relative answers ("party_a", "party_b_home", ...) are scored twice: once from
 Party A's side and once from Party B's side, so nobody has to decide whose side we

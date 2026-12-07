@@ -3,8 +3,9 @@
  "how_scoring_works": "Each clause: AI picks one value per parameter. score = sum(weight * value score). Range 0 to 3. Overrides are checked first.",
  "unclear_score": 1.5,
  "bands": {
-  "low_below": 1.5,
-  "high_from": 2.2
+  "low_below": 1.3,
+  "high_from": 2.0,
+  "set_from": "real AI #2 scores on 310 unseen dev contracts: about the 33rd and 70th percentile of clause scores that are not overrides"
  },
  "party_note": "Values containing 'you'/'other' are party-relative. The AI answers with party_a/party_b; code scores twice, once for each party.",
  "contract_types": {
