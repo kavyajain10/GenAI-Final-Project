@@ -1,0 +1,17 @@
+clause_type,scored_clauses_both_sides,Low_%,Medium_%,High_%
+Anti-Assignment,148,36,50,14
+Cap On Liability,98,73,26,1
+Change Of Control,46,35,13,52
+Exclusivity,90,33,38,29
+Governing Law,168,75,23,2
+Insurance,56,43,45,12
+Ip Ownership Assignment,60,45,23,32
+Liquidated Damages,20,50,10,40
+Minimum Commitment,80,48,42,10
+Non-Compete,40,45,12,42
+Notice Period To Terminate Renewal,50,42,48,10
+Post-Termination Services,88,35,14,51
+Renewal Term,74,27,12,61
+Termination For Convenience,84,61,23,17
+Uncapped Liability,44,9,77,14
+WHOLE CONTRACT (overall level),200,26,36,37

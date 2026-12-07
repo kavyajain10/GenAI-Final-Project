@@ -13,7 +13,10 @@ Run from the repo root (needs GEMINI_API_KEY in .env, see src/llm.py):
   # 1. Re-use extraction results you already have (no new extraction calls):
   python src/rate.py --extract results/extract_dev50_v3_newret.jsonl --n 5 --out results/rate_dev5.jsonl
 
-  # 2. Any contract as a .txt file (runs retrieval + extraction + rating):
+  # 2. FINAL run on the 100 test contracts (only once the rubric and bands are frozen):
+  python src/rate.py --extract results/final_test_pipeline.jsonl --final-test --n 100 --quiet --out results/rate_test.jsonl
+
+  # 3. Any contract as a .txt file (runs retrieval + extraction + rating):
   python src/rate.py --file path/to/contract.txt
 
 Each contract costs 1 call here (2 in total with extraction). Answers are cached by
@@ -169,6 +172,8 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=5, help="number of contracts from --extract")
     ap.add_argument("--out", default=None, help="save results as JSONL")
     ap.add_argument("--quiet", action="store_true", help="do not print each report")
+    ap.add_argument("--final-test", action="store_true",
+                    help="rate ONLY the 100 test contracts (final evaluation; rubric and bands must be frozen)")
     args = ap.parse_args()
 
     results = []
@@ -185,7 +190,10 @@ if __name__ == "__main__":
         texts = {x["title"]: x["paragraphs"][0]["context"] for x in d}
         test = set(json.load(open(os.path.join(args.data, "split.json")))["test"])
         ext = load_extraction_jsonl(args.extract)
-        titles = [t for t in sorted(ext) if t not in test][: args.n]
+        keep = (lambda t: t in test) if args.final_test else (lambda t: t not in test)
+        titles = [t for t in sorted(ext) if keep(t)][: args.n]
+        if not titles:
+            sys.exit("No contracts to rate. Test-set extraction files need --final-test.")
         print(f"LLM: {llm.BACKEND} / {llm.model_name()} | {len(titles)} contracts")
         for i, t in enumerate(titles):
             res = rate_contract(texts[t], ext[t], title=t)

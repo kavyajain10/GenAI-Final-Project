@@ -1,0 +1,11 @@
+Agreement with AI #2's risk level
+
+Confusion (rows = team, columns = AI)
+                Low  Medium    High
+  Low             0       0       0
+  Medium          0       0       0
+  High            0       0       0
+
+Per clause type (team majority = AI)
+
+Disagreements (0)
