@@ -1,0 +1,20 @@
+# Dependencies for the Docker image: the REST API (api.py) and the Streamlit app (app.py).
+# Only what they need at run time: no Jupyter.
+# Versions match requirements.txt; pip resolves the rest.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34      # needed by FastAPI for file uploads
+
+pydantic==2.14.4
+python-dotenv==1.2.4
+google-genai==3.6.1
+ollama==0.6.4
+pypdf==7.3.0
+streamlit==1.68.0             # the web app (app.py)
+
+numpy==2.4.6                  # 2.5 needs Python 3.12+; the image uses 3.11
+faiss-cpu==1.16.0
+torch==2.15.0
+transformers==5.22.2
+sentence-transformers==6.2.0
+huggingface_hub==2.4.0
