@@ -28,6 +28,18 @@ _ELLIPSIS = re.compile(r"\s*(?:\.\s*\.\s*\.|…)\s*")
 MIN_PART_CHARS = 15        # ignore tiny fragments around "..."
 
 
+def _hyphen_break(text, i, out):
+    """True for the space in a word that a PDF split over a line with a hyphen ("NON-\nCOMPETITION"):
+    letter + hyphen, then at most one line break, then a letter. Page numbers ("-13-") and
+    paragraph breaks are left alone."""
+    if len(out) < 2 or out[-1] != "-" or not out[-2].isalpha():
+        return False
+    j = i
+    while j < len(text) and text[j].isspace():
+        j += 1
+    return text[i:j].count("\n") <= 1 and j < len(text) and text[j].isalpha()
+
+
 def _normalise_with_map(text):
     """Return (normalised_text, index_map) where index_map[i] is the position in
     `text` of normalised character i."""
@@ -38,7 +50,7 @@ def _normalise_with_map(text):
         if ch == "":
             continue
         if ch.isspace():
-            if prev_space:
+            if prev_space or _hyphen_break(text, i, out):
                 continue
             ch, prev_space = " ", True
         else:
@@ -133,6 +145,10 @@ if __name__ == "__main__":
     real.append("sell any product that competes with the Products in the Territory including online sales")  # page-break style gap
     contract2 = "Aimmune will be entitled, during the period 40\n\nSource: AIMMUNE THERAPEUTICS, INC., 8-K, 2/5/2020\n\nending on the last day"
     assert quote_is_real("Aimmune will be entitled, during the period ending on the last day", contract2)
+    # a PDF line break right after a hyphen ("NON-\nCOMPETITION") must not hide a real quote
+    contract3 = "FOR ANY BREACH OF SECTION 2.3 (NON-\nCOMPETITION), SECTION 7 (INTELLECTUAL PROPERTY) SHALL BE\nUNLIMITED."
+    assert quote_is_real("for any breach of Section 2.3 (Non-Competition), Section 7 (Intellectual Property) shall be unlimited.", contract3)
+    assert quote_is_real("BREACH OF SECTION 2.3 (NON- COMPETITION)", contract3)
     assert not quote_is_real("Aimmune will be entitled, during the period ending on the first day", contract2)
     assert not find_quote("Aimmune will be entitled, during the period ending on the last day", contract2, allow_gaps=False)
     for q in real:

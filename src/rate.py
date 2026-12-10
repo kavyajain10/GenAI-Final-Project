@@ -25,6 +25,7 @@ llm.py, so re-running is free. Never run on the test split while tuning.
 import argparse
 import json
 import os
+import re
 import sys
 
 from pydantic import BaseModel
@@ -78,7 +79,62 @@ def guess_contract_type(title):
     return min(hits)[1] if hits else "other"          # first contract word in the title wins
 
 
-def build_prompt(text, quotes_by_type):
+CONTEXT_CHARS = 1200      # most surrounding text shown per clause
+# Added to the rules only when surrounding text is shown (app and API), so the prompt the
+# saved evaluation runs used is unchanged.
+CONTEXT_RULES = """   - When a clause has "Surrounding text", use it for details of that SAME clause that the quote leaves out
+     (amounts, yearly increases, what happens on a shortfall, the court or venue, notice periods).
+   - A minimum such as "at least 90 days" or "not less than 90 days" counts as exactly that number when you
+     pick a range (90 days -> the range that includes 90, not "more than 90").
+"""
+# Clearer wording for a few options, also used only with surrounding text (app and API):
+# "at least 90 days" used to land in "over 90 days". The rubric file itself is unchanged.
+CONTEXT_MEANS = {
+    ("Notice Period To Terminate Renewal", "notice_length"): {
+        "30_days_or_less": '30 days or less (including "at least 30 days")',
+        "31_to_60_days": '31 to 60 days (including "at least 60 days")',
+        "61_to_90_days": '61 to 90 days (including exactly or "at least" 90 days)',
+        "more_than_90_days": "more than 90 days (e.g. 120, 180 days, 6 months)",
+    },
+}
+
+
+def _paragraphs(text):
+    """(start, end) of each blank-line separated paragraph."""
+    return [(m.start(), m.end()) for m in re.finditer(r"\S(?:.*?\S)?(?=\n\s*\n|\Z)", text, flags=re.S)]
+
+
+def surrounding_text(text, spans, limit=CONTEXT_CHARS):
+    """The paragraph(s) holding the quotes plus the next paragraph, at most `limit` characters.
+
+    A quote is often one sentence of a longer clause: "Distributor shall buy $4.5M in year 1"
+    without the next sentence ("+15% every year") or the next section ("if the minimum is
+    missed, Supplier may terminate"). The rater sees this text next to the quote.
+    """
+    paras = _paragraphs(text)
+    picked = []
+    for s, e in sorted(spans):
+        for i, (ps, pe) in enumerate(paras):
+            if ps <= s < pe or (s < ps < e):
+                picked += [i, i + 1]
+                break
+    out, used = [], 0
+    for i in sorted(set(picked)):
+        if i >= len(paras):
+            continue
+        ps, pe = paras[i]
+        piece = " ".join(text[ps:pe].split())
+        if used + len(piece) > limit:
+            piece = piece[: max(0, limit - used)]
+        if piece:
+            out.append(piece)
+            used += len(piece)
+        if used >= limit:
+            break
+    return " [...] ".join(out)
+
+
+def build_prompt(text, quotes_by_type, context_by_type=None):
     R = rs.rubric()
     blocks = []
     for ct, quotes in quotes_by_type.items():
@@ -89,17 +145,32 @@ def build_prompt(text, quotes_by_type):
             if p["party_relative"]:
                 shown = ", ".join(opts)
             else:
-                shown = ", ".join(f"{v} ({p['values'][v]['means']})" for v in opts[:-1]) + ", unclear"
+                means = {v: p["values"][v]["means"] for v in opts[:-1]}
+                if context_by_type:
+                    means.update(CONTEXT_MEANS.get((ct, pn), {}))
+                shown = ", ".join(f"{v} ({means[v]})" for v in opts[:-1]) + ", unclear"
             qs.append(f"  - {pn}: {p['question']} Options: {shown}")
         passages = "\n".join(f'  "{q.strip()}"' for q in quotes)
-        blocks.append(f"### {ct}\nClause text:\n{passages}\nQuestions:\n" + "\n".join(qs))
+        ctx = (context_by_type or {}).get(ct)
+        extra = f"\nSurrounding text:\n  {ctx}" if ctx else ""
+        blocks.append(f"### {ct}\nClause text:\n{passages}{extra}\nQuestions:\n" + "\n".join(qs))
     types = ", ".join(f"{k} ({v['means']})" for k, v in R["contract_types"].items())
-    return PROMPT.format(contract_types=types, opening=" ".join(text.split()[:250]),
+    prompt = PROMPT
+    if context_by_type:
+        prompt = prompt.replace("   - If a clause has several passages, answer for the passage that matters most.\n",
+                                "   - If a clause has several passages, answer for the passage that matters most.\n"
+                                + CONTEXT_RULES)
+    return prompt.format(contract_types=types, opening=" ".join(text.split()[:250]),
                          clauses="\n\n".join(blocks))
 
 
-def rate_contract(text, extraction, title=""):
+def rate_contract(text, extraction, title="", context=True):
     """extraction: {clause_type: {"found": bool, "quote": str (or "quotes": [str])}}.
+
+    context=True (the default, used by the app and API) also shows the rater the paragraph
+    around each quote and the next paragraph (needs "spans" from extract.analyze_contract).
+    rate.py (the evaluation script) uses context=False unless you pass --context, so the
+    saved evaluation numbers are reproduced exactly.
 
     Returns a dict with the AI's raw answers, invalid answers, and the two-sided report.
     """
@@ -111,12 +182,18 @@ def rate_contract(text, extraction, title=""):
             if qs:
                 quotes_by_type[ct] = qs
     found = set(quotes_by_type)
+    context_by_type = {}
+    if context:
+        for ct in quotes_by_type:
+            spans = [sp for sp in (extraction[ct].get("spans") or []) if sp]
+            if spans:
+                context_by_type[ct] = surrounding_text(text, spans)
 
     ai_answers, invalid = {}, []
     names = {"party_a": "Party A", "party_b": "Party B"}
     contract_type = guess_contract_type(title) if title else "other"
     if quotes_by_type:
-        ans = llm.ask_json(build_prompt(text, quotes_by_type), RateAnswer)
+        ans = llm.ask_json(build_prompt(text, quotes_by_type, context_by_type), RateAnswer)
         names = {"party_a": ans.party_a_name or "Party A", "party_b": ans.party_b_name or "Party B"}
         if (not title or contract_type == "other") and ans.contract_type in rs.rubric()["contract_types"]:
             contract_type = ans.contract_type          # a clear CUAD title wins over the AI
@@ -172,6 +249,9 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=5, help="number of contracts from --extract")
     ap.add_argument("--out", default=None, help="save results as JSONL")
     ap.add_argument("--quiet", action="store_true", help="do not print each report")
+    ap.add_argument("--context", action="store_true",
+                    help="also show the rater the paragraph around each quote, as the app and API do "
+                         "(off by default so the saved evaluation runs are reproduced exactly)")
     ap.add_argument("--final-test", action="store_true",
                     help="rate ONLY the 100 test contracts (final evaluation; rubric and bands must be frozen)")
     args = ap.parse_args()
@@ -182,7 +262,7 @@ if __name__ == "__main__":
         from retrieval import Retriever
         text = open(args.file, encoding="utf-8", errors="ignore").read()
         extraction = analyze_contract(text, Retriever())
-        res = rate_contract(text, extraction, title="")
+        res = rate_contract(text, extraction, title="", context=args.context)
         print_report(res)
         results.append(res)
     elif args.extract:
@@ -196,7 +276,7 @@ if __name__ == "__main__":
             sys.exit("No contracts to rate. Test-set extraction files need --final-test.")
         print(f"LLM: {llm.BACKEND} / {llm.model_name()} | {len(titles)} contracts")
         for i, t in enumerate(titles):
-            res = rate_contract(texts[t], ext[t], title=t)
+            res = rate_contract(texts[t], ext[t], title=t, context=args.context)
             results.append(res)
             print(f"\n{i + 1}/{len(titles)} {t[:80]}")
             if not args.quiet:

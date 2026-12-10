@@ -49,7 +49,11 @@ Party A is {party_a}. Party B is {party_b}. Contract type: {contract_type}.
 
 For EACH item below, write:
 1. why_risky: 2 to 3 short plain-English sentences that speak to the flagged party as "you". Explain what the clause makes them do or give up and why that is risky, based on the risk drivers and the clause text. No legal jargon. Do not state facts the clause text does not support.
-2. suggested_wording: a fairer replacement for the clause, written as contract text the parties could paste in, using the parties' names. Fix the risk drivers (for example: make a one-sided duty mutual, add a cap, time limit, territory limit or notice period, add a reasonableness standard or a way out). Keep everything that is not a problem. Keep it about as long as the original, at most 120 words. Put any new number or amount you propose in [square brackets], e.g. [12] months, so the reader knows it is a suggestion.
+2. suggested_wording: replacement wording that the flagged party could realistically propose in a negotiation, written as contract text the parties could paste in, using the parties' names.
+   - It must LOWER the risk for the flagged party and must never move risk onto them or give the other party more than the original does. Rewrite from the flagged party's side, even when they are the stronger party.
+   - Fix the risk drivers (for example: make a one-sided duty mutual, add a cap, time limit, territory limit or notice period, add a reasonableness standard or a way out).
+   - Be moderate, not extreme: aim for a middle ground the other side could accept. Shorten or soften numbers part of the way, not to zero. For example, a 10-year term becomes about [6-7] years (not 1), a 3-year non-compete becomes about [1-2] years (not removed), a 180-day notice period becomes about [90] days, a cap of 3 months of fees becomes about [12] months. Keep the other party's legitimate interests where they are reasonable.
+   - Keep everything that is not a problem. Keep it about as long as the original, at most 120 words. Put any new number or amount you propose in [square brackets], e.g. [12] months, so the reader knows it is a suggestion.
 3. what_changed: one short sentence naming the main changes.
 
 Return exactly one entry per item, in order. Set item to the item number, and copy clause_type and party
