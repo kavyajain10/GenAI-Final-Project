@@ -1,5 +1,5 @@
 # GenAI-Final-Project
-Contract Risk Analyser
+Contract Risk Red-Flagger
 
 Upload a business contract and get a risk report: the tool finds 15 high-stakes clause types (auto-renewals, non-competes, liability caps, minimum purchase commitments and more), quotes them word for word, rates each one Low / Medium / High **for both parties**, and suggests fairer wording for risky clauses.
 
