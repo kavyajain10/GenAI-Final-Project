@@ -8,11 +8,13 @@ Applied Generative AI (Columbia, Fall 2026) final project by Arnav Goenka, Kavya
 **How it works**
 
 1. **Search**: a small embedding model (all-MiniLM-L6-v2 + FAISS) picks the passages most likely to hold each clause type
-2. **Extract (AI #1)**: Gemini 3.5 Flash-Lite quotes each clause, or says it is absent
+2. **LLM extraction**: Gemini 3.5 Flash-Lite quotes each clause, or says it is absent
 3. **Quote check**: every quote must appear word for word in the contract; invented quotes are dropped
-4. **Rate (AI #2)**: Gemini answers short multiple-choice questions about each clause
+4. **LLM rating**: Gemini answers short multiple-choice questions about each clause
 5. **Score**: a points-based rubric turns the answers into Low / Medium / High for each party ([rubric](notes/risk_rubric.md))
-6. **Rewrite (AI #3)**: risky clauses get a plain-English explanation and fairer wording
+6. **LLM rewrite**: risky clauses get a plain-English explanation and fairer wording
+
+The three LLM steps use the same Gemini model for three different jobs. In the code comments, LLM extraction and LLM rating are called AI #1 and AI #2.
 
 **Results** on 100 held-out test contracts from [CUAD](https://github.com/TheAtticusProject/cuad) (lawyer-labelled answers):
 
