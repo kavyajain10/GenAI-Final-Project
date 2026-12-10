@@ -4,7 +4,7 @@ All outputs of the project. **Final results** are listed first; everything under
 
 ## Final results
 
-### Finding the clauses (AI #1)
+### Finding the clauses (LLM extraction)
 
 | File | What it is |
 | --- | --- |
@@ -18,17 +18,17 @@ All outputs of the project. **Final results** are listed first; everything under
 | `final_unseen_dev_pipeline.jsonl` | Every answer from our pipeline on the 310 contracts |
 | `final_unseen_dev_tfidf.jsonl` | TF-IDF baseline on the 310 contracts |
 
-### Rating the risk (AI #2 + rubric)
+### Rating the risk (LLM rating + rubric)
 
 | File | What it is |
 | --- | --- |
 | `risk_all_contracts.csv` | One row per contract (all 510): overall risk score and level for each party, top risky clauses |
 | `risk_all_clauses.csv` | One row per clause found, per party: score, level, reason and the AI's answers |
-| `rate_test.jsonl`, `rate_unseen_dev.jsonl`, `rate_dev0_49.jsonl`, `rate_dev50_99.jsonl` | Full AI #2 output (answers + two-sided report) for each group of contracts |
+| `rate_test.jsonl`, `rate_unseen_dev.jsonl`, `rate_dev0_49.jsonl`, `rate_dev50_99.jsonl` | Full LLM rating output (answers + two-sided report) for each group of contracts |
 | `rate_test_summary.csv` | Share of Low / Medium / High per clause type |
 | `contract_risk_test.csv`, `contract_risk_unseen_dev.csv` | Per-contract risk summaries for those groups |
-| `risk_hand_labels.csv` | Blind labelling sheet: team labels vs AI #2 levels |
-| `risk_hand_labels_agreement.txt` | Agreement between the team's labels and AI #2 |
+| `risk_hand_labels.csv` | Blind labelling sheet: team labels vs LLM rating levels |
+| `risk_hand_labels_agreement.txt` | Agreement between the team's labels and the LLM rating |
 
 ## Development history
 
