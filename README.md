@@ -28,6 +28,11 @@ score → rewrite. The Docker image runs both parts:
 
 ### Build and run with Docker
 
+**Before running:** get a free Gemini API key at https://aistudio.google.com (Get API key → Create API key). Then create a file named `.env` in the project folder containing:
+
+    GEMINI_API_KEY=your-key-here
+    LLM_BACKEND=gemini
+
 ```bash
 docker build -t contract-redflagger .
 
@@ -38,13 +43,6 @@ docker run -p 8000:8000 -p 8501:8501 --env-file .env contract-redflagger
 # Optional: keep the LLM answer cache between runs
 docker run -p 8000:8000 -p 8501:8501 --env-file .env \
   -v "$(pwd)/data/llm_cache:/app/data/llm_cache" contract-redflagger
-
-# Optional: mount all of data/ instead (cache + CUADv1.json + split.json) to enable the
-# app's "Try a CUAD test contract" tab
-docker run -p 8000:8000 -p 8501:8501 --env-file .env -v "$(pwd)/data:/app/data" contract-redflagger
-
-# Only the API, without the web app
-docker run -p 8000:8000 --env-file .env contract-redflagger uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
 Open http://localhost:8000 (it redirects to `/docs`): pick `POST /analyze`, choose a file and press
