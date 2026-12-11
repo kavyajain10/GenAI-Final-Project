@@ -54,8 +54,7 @@ To download CUAD yourself instead:
 curl -L -o data/cuad.zip https://github.com/TheAtticusProject/cuad/raw/main/data.zip
 unzip -o data/cuad.zip -d data
 ```
-
-The app and API do not need this data: they work on any contract you upload.
+The app and API work on any contract you upload. The app's "Try a CUAD test contract" tab uses this data.
 
 ## Reproduce the results
 
