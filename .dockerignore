@@ -4,9 +4,11 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-data/
 results/
 notebooks/
 notes/
 *.ipynb
 *.pdf
+
+!data/CUADv1.json
+!data/split.json

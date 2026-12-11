@@ -23,6 +23,7 @@ ENV HF_HUB_OFFLINE=1
 COPY src/ src/
 COPY .streamlit/ .streamlit/
 COPY api.py app.py start.sh ./
+COPY data/CUADv1.json data/split.json data/
 RUN chmod +x start.sh && mkdir -p data/llm_cache
 
 # GEMINI_API_KEY is NOT baked in: pass it at run time with -e or --env-file.
