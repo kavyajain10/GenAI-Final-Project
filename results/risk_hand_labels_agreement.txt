@@ -1,40 +1,47 @@
 Agreement with AI #2's risk level
   label_kavya        exact  57.8%  within one level  91.1%  (n=45)
+  label_arnav        exact  60.0%  within one level  91.1%  (n=45)
   label_sophia       exact  80.0%  within one level  91.1%  (n=45)
-  team (majority)    exact  80.0%  within one level  93.3%  (n=45)
+  team (majority)    exact  66.7%  within one level  93.3%  (n=45)
 
-People agreeing with each other (same clause): 60.0% of 45 pairs
+People agreeing with each other (same clause): 63.0% of 135 pairs
 
 Confusion (rows = team, columns = AI)
                 Low  Medium    High
-  Low            17       2       0
-  Medium          2      10       2
-  High            3       0       9
+  Low            18       4       2
+  Medium          3       8       5
+  High            1       0       4
 
 Per clause type (team majority = AI)
-  Anti-Assignment                          3/3
+  Anti-Assignment                          2/3
   Cap On Liability                         3/3
   Change Of Control                        2/3
-  Exclusivity                              2/3
+  Exclusivity                              1/3
   Governing Law                            2/3
-  Insurance                                2/3
+  Insurance                                1/3
   Ip Ownership Assignment                  3/3
-  Liquidated Damages                       3/3
+  Liquidated Damages                       2/3
   Minimum Commitment                       3/3
-  Non-Compete                              2/3
+  Non-Compete                              1/3
   Notice Period To Terminate Renewal       3/3
   Post-Termination Services                1/3
   Renewal Term                             2/3
   Termination For Convenience              3/3
-  Uncapped Liability                       2/3
+  Uncapped Liability                       1/3
 
-Disagreements (9)
-  #3 Post-Termination Services | FLEXTRONICS ISRAEL LTD. | team Medium, AI High | Favors Flextronics: it only delivers once Customer has paid, and Customer must pay for all accepted POs.
+Disagreements (15)
+  #1 Insurance | INVASIX LTD. | team Low, AI Medium | Customer must insure its own goods stored at contractor's site; narrow, customary obligation.
+  #3 Post-Termination Services | FLEXTRONICS ISRAEL LTD. | team Low, AI High | Favors Flextronics: it only delivers once Customer has paid, and Customer must pay for all accepted POs.
+  #6 Uncapped Liability | Establishment Labs, S.A | team Medium, AI High | Mutual consequential-damages waiver, but carve-outs (indemnity, confidentiality, gross negligence) leave the manufacture
+  #9 Exclusivity | Synchron | team Low, AI High | If option is exercised Synchron's license becomes exclusive, perpetual, fully paid-up and sublicensable; it loses contro
   #15 Renewal Term | MOELIS & COMPANY HOLDINGS LP, MOELIS & C | team Medium, AI High | Mutual 1-year auto-renewal; 6-month notice window is long but either party can exit.
-  #16 Exclusivity | About.com, Inc. | team High, AI Low | About.com must make ebix its exclusive online insurance provider in its channels for the Term; limits its partners. Part
+  #16 Exclusivity | About.com, Inc. | team Medium, AI Low | About.com must make ebix its exclusive online insurance provider in its channels for the Term; limits its partners. Part
   #20 Post-Termination Services | CCA INDUSTRIES, INC. | team High, AI Low | Contractor may hold back CCA's receivables during the term and 24 months after, at its own discretion.
+  #29 Non-Compete | Michael T. Murray, N.D. ("Dr. Murray") | team Medium, AI High | Dr. Murray barred from helping develop competing products; fairly narrow (direct assistance) but no stated end date.
   #32 Insurance | Bellicum Pharmaceuticals, Inc. | team Low, AI Medium | Mutual, customary CGL/product liability insurance for Term + 5 years.
-  #33 Change Of Control | Nuance Communications, Inc. | team Medium, AI Low | Either party may assign on merger/asset sale with notice only; Nuance's IP deal could pass to an acquirer it didn't choo
   #35 Governing Law | JAMES W. NANTZ III AND NANTZ COMMUNICATI | team Medium, AI Low | California law, a neutral and well-developed US law; no forum clause shown.
-  #40 Uncapped Liability | Ono Pharmaceutical Co., Ltd. | team High, AI Low | Liability cap does not apply to third-party indemnities or gross negligence; mutual, but Ono's indemnity exposure is unc
+  #38 Change Of Control | AVIONS DE TRANSPORT REGIONAL, G.I.E. | team Medium, AI High | Assignment (including change of control) needs the other party's consent; mutual and protective.
+  #40 Uncapped Liability | Ono Pharmaceutical Co., Ltd. | team Medium, AI Low | Liability cap does not apply to third-party indemnities or gross negligence; mutual, but Ono's indemnity exposure is unc
   #41 Non-Compete | HERTIZ SYSTEM, INC. | team Low, AI Medium | Non-compete binds HERC, not Hertz System; assumed Hertz System sits on the THC side (party roles unclear).
+  #42 Anti-Assignment | Vyera Pharmaceuticals, LLC | team Low, AI Medium | Consent not unreasonably withheld, plus affiliate and successor carve-outs; standard.
+  #43 Liquidated Damages | Galaxy Telnet SRL | team Medium, AI High | Telnet pays a 25% restocking fee on any accepted returns; costly, though returns are optional.
