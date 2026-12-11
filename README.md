@@ -43,14 +43,16 @@ Create a file named `.env` in the project folder (get a key at https://aistudio.
     GEMINI_API_KEY=your-key-here
     LLM_BACKEND=gemini
 
+
 ## Get the data
 
-The contracts are not stored in this repo. Download CUAD v1 and recreate our dev/test split (fixed seed, so everyone gets the same 410 dev / 100 test contracts):
+The data is included in `data/`: CUAD v1 (`CUADv1.json`, from [CUAD](https://github.com/TheAtticusProject/cuad), CC BY 4.0), our dev/test split (`split.json`, seed 42: 410 dev / 100 test), the trained TF-IDF baseline, and the cached LLM answers (`data/llm_cache/`), so the results can be reproduced without new API calls.
+
+To download CUAD yourself instead:
 
 ```bash
 curl -L -o data/cuad.zip https://github.com/TheAtticusProject/cuad/raw/main/data.zip
 unzip -o data/cuad.zip -d data
-python -c "import json,random; d=json.load(open('data/CUADv1.json'))['data']; t=sorted(x['title'] for x in d); random.seed(42); test=random.sample(t,100); json.dump({'dev':[x for x in t if x not in set(test)],'test':test}, open('data/split.json','w'))"
 ```
 
 The app and API do not need this data: they work on any contract you upload.
